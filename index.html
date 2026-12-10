@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<title>G&amp;S Joinery Timesheets</title>
+<meta name="theme-color" content="#1e1e1e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="G&amp;S Hours">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<style>
+
+:root{
+  --bg:#f2f2f7; --card:#fff; --text:#1c1c1e; --sub:#8e8e93; --line:rgba(60,60,67,.14);
+  --blue:#1e5bc6; --blue-soft:rgba(30,91,198,.1); --green:#34c759; --orange:#ff9500; --red:#ff3b30;
+  --fill:rgba(118,118,128,.12); --dark:#1e1e1e; --radius:14px;
+  --safe-b:env(safe-area-inset-bottom,0px); --safe-t:env(safe-area-inset-top,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme=light]){--bg:#000;--card:#1c1c1e;--text:#f2f2f7;--sub:#98989f;--line:rgba(84,84,88,.5);--fill:rgba(118,118,128,.24);--blue:#3d7bf0;--blue-soft:rgba(61,123,240,.18)}
+}
+:root[data-theme=dark]{--bg:#000;--card:#1c1c1e;--text:#f2f2f7;--sub:#98989f;--line:rgba(84,84,88,.5);--fill:rgba(118,118,128,.24);--blue:#3d7bf0;--blue-soft:rgba(61,123,240,.18)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font:17px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+.hidden{display:none!important}
+#app{max-width:720px;margin:0 auto;min-height:100vh;min-height:100dvh}
+
+/* Login */
+.login{min-height:100vh;min-height:100dvh;background:var(--dark);color:#f2f2f7;display:flex;flex-direction:column;align-items:center;padding:calc(30px + var(--safe-t)) 20px calc(30px + var(--safe-b))}
+.login img{width:190px;height:auto;margin:10px 0 6px;border-radius:24px}
+.login h2{font-size:15px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#98989f;margin:22px 0 10px;align-self:stretch;max-width:420px;width:100%;margin-left:auto;margin-right:auto}
+.people{width:100%;max-width:420px;background:#2c2c2e;border-radius:var(--radius);overflow:hidden}
+.person{display:flex;align-items:center;gap:12px;width:100%;padding:12px 16px;text-align:left;border-bottom:.5px solid rgba(84,84,88,.6)}
+.person:last-child{border-bottom:0}
+.person:active{background:#3a3a3c}
+.avatar{width:38px;height:38px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:600;font-size:15px;flex:none}
+.avatar.admin{background:#636366}
+.person .chev{margin-left:auto;color:#636366;font-size:20px}
+.foot{font-size:12px;color:#8e8e93;margin-top:22px;text-align:center;max-width:420px}
+
+/* PIN */
+.pin-wrap{display:flex;flex-direction:column;align-items:center;width:100%;max-width:340px;margin-top:10px}
+.pin-name{font-size:22px;font-weight:600;margin:6px 0 2px}
+.pin-hint{color:#98989f;font-size:15px}
+.dots{display:flex;gap:18px;margin:26px 0 30px}
+.dot{width:14px;height:14px;border-radius:50%;border:1.5px solid #f2f2f7}
+.dot.on{background:#f2f2f7}
+.dots.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+.keys{display:grid;grid-template-columns:repeat(3,78px);gap:16px 26px}
+.key{width:78px;height:78px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:32px;font-weight:400;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.key:active{background:rgba(255,255,255,.4)}
+.key.ghost{background:none;font-size:17px}
+.link{color:var(--blue);font-weight:500}
+.login .link{color:#5a92ff;margin-top:22px}
+
+/* Main layout */
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);padding:calc(10px + var(--safe-t)) 18px 8px}
+.top-row{display:flex;align-items:center;justify-content:space-between;min-height:30px}
+.top-row img{width:30px;height:30px;border-radius:8px}
+.big{font-size:34px;font-weight:700;letter-spacing:-.02em;margin:4px 0 0}
+.who{font-size:15px;color:var(--sub)}
+main{padding:6px 16px calc(100px + var(--safe-b))}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;justify-content:center;background:var(--card);background:color-mix(in srgb,var(--card) 85%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid var(--line);padding:6px 0 calc(6px + var(--safe-b))}
+.tabbar .inner{display:flex;width:100%;max-width:720px}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;font-weight:500;color:var(--sub);padding:4px 0}
+.tab svg{width:26px;height:26px}
+.tab.on{color:var(--blue)}
+
+/* Components */
+.weeknav{display:flex;align-items:center;justify-content:space-between;background:var(--card);border-radius:var(--radius);padding:8px 6px;margin:8px 0 14px}
+.weeknav button{width:40px;height:36px;border-radius:10px;color:var(--blue);font-size:24px;line-height:1}
+.weeknav button:active{background:var(--fill)}
+.weeknav .lbl{text-align:center}
+.weeknav .lbl b{display:block;font-size:16px}
+.weeknav .lbl span{font-size:13px;color:var(--sub)}
+.hero{background:linear-gradient(135deg,#1e1e1e,#2d3a55);color:#fff;border-radius:20px;padding:18px 20px;display:flex;align-items:center;gap:18px;margin-bottom:18px}
+.ring{width:88px;height:88px;flex:none}
+.hero .num{font-size:40px;font-weight:700;letter-spacing:-.02em;line-height:1}
+.hero .unit{font-size:15px;color:#b8c3d9;margin-top:4px}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:20px;margin-top:8px}
+.pill.draft{background:rgba(255,255,255,.16);color:#fff}
+.pill.submitted{background:rgba(255,149,0,.2);color:var(--orange)}
+.pill.approved{background:rgba(52,199,89,.2);color:var(--green)}
+.card .pill.draft{background:var(--fill);color:var(--sub)}
+.section-h{font-size:13px;color:var(--sub);text-transform:uppercase;letter-spacing:.04em;margin:20px 6px 7px;display:flex;justify-content:space-between}
+.card{background:var(--card);border-radius:var(--radius);overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;padding:12px 16px;position:relative;width:100%;text-align:left}
+.row+.row::before{content:"";position:absolute;top:0;left:16px;right:0;border-top:.5px solid var(--line)}
+button.row:active{background:var(--fill)}
+.row .grow{flex:1;min-width:0}
+.row .t{font-weight:500}
+.row .s{font-size:14px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .v{font-variant-numeric:tabular-nums;color:var(--sub)}
+.row .v b{color:var(--text);font-weight:600}
+.chev::after{content:"›";color:#c4c4c7;font-size:22px;margin-left:4px}
+.day{margin-bottom:10px}
+.day-h{display:flex;align-items:center;justify-content:space-between;padding:12px 16px 10px}
+.day-h .d{font-weight:600}
+.day-h .d span{color:var(--sub);font-weight:400;margin-left:6px;font-size:15px}
+.day-h .h{font-variant-numeric:tabular-nums;font-weight:600}
+.day.today .day-h .d{color:var(--blue)}
+.entry{display:flex;gap:12px;align-items:center;padding:10px 16px;border-top:.5px solid var(--line);width:100%;text-align:left}
+.entry:active{background:var(--fill)}
+.entry .bar{width:4px;align-self:stretch;border-radius:2px;background:var(--blue)}
+.add{display:flex;align-items:center;gap:6px;color:var(--blue);padding:10px 16px;border-top:.5px solid var(--line);width:100%;font-size:15px;font-weight:500}
+.btn{display:block;width:100%;padding:15px;border-radius:var(--radius);background:var(--blue);color:#fff;font-weight:600;text-align:center;font-size:17px}
+.btn:active{opacity:.75}
+.btn.grey{background:var(--card);color:var(--blue)}
+.btn.red{background:var(--card);color:var(--red)}
+.btn.green{background:var(--green)}
+.btn[disabled]{opacity:.45}
+.stack>*+*{margin-top:10px}
+.mt{margin-top:18px}
+.muted{color:var(--sub);font-size:14px;text-align:center;padding:4px 10px}
+.seg{display:flex;background:var(--fill);border-radius:9px;padding:2px;margin:6px 0 14px}
+.seg button{flex:1;padding:7px 0;border-radius:7px;font-size:14px;font-weight:500}
+.seg button.on{background:var(--card);box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.export-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.xbtn{background:var(--card);border-radius:var(--radius);padding:18px 8px 14px;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:14px;font-weight:600}
+.xbtn:active{opacity:.7}
+.xicon{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:20px}
+.stat{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:6px}
+.stat div{background:var(--card);border-radius:var(--radius);padding:12px}
+.stat b{display:block;font-size:24px;font-variant-numeric:tabular-nums}
+.stat span{font-size:12px;color:var(--sub)}
+
+/* Sheet */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:20;opacity:0;transition:opacity .25s}
+.scrim.show{opacity:1}
+.sheet{position:fixed;left:0;right:0;bottom:0;margin:0 auto;max-width:720px;max-height:92vh;max-height:92dvh;overflow:auto;background:var(--bg);border-radius:14px 14px 0 0;z-index:21;transform:translateY(100%);transition:transform .32s cubic-bezier(.2,.8,.2,1);padding:0 16px calc(24px + var(--safe-b))}
+.sheet.show{transform:none}
+.sheet-h{position:sticky;top:0;background:var(--bg);display:flex;align-items:center;justify-content:space-between;padding:14px 0 10px;z-index:2}
+.sheet-h::before{content:"";position:absolute;top:6px;left:50%;width:36px;height:5px;border-radius:3px;background:var(--fill);transform:translateX(-50%)}
+.sheet-h b{font-size:17px}
+.sheet-h button{color:var(--blue);font-size:17px;min-width:60px}
+.sheet-h button.done{font-weight:600;text-align:right}
+.sheet-h button:first-child{text-align:left}
+.field{display:flex;align-items:center;gap:12px;padding:11px 16px;position:relative;min-height:48px}
+.field+.field::before{content:"";position:absolute;top:0;left:16px;right:0;border-top:.5px solid var(--line)}
+.field label{width:112px;flex:none}
+.field input,.field select,.field textarea{flex:1;min-width:0;border:0;background:none;outline:none;text-align:right;color:var(--text);font-size:17px;-webkit-appearance:none;appearance:none}
+.field textarea{text-align:left;resize:none;min-height:60px}
+.field input::placeholder,.field textarea::placeholder{color:#c4c4c7}
+.calc{text-align:center;font-size:15px;color:var(--sub);margin:12px 0}
+.calc b{color:var(--text);font-size:22px}
+.toast{position:fixed;left:50%;bottom:calc(96px + var(--safe-b));transform:translate(-50%,20px);background:rgba(30,30,30,.92);color:#fff;padding:11px 18px;border-radius:22px;font-size:15px;z-index:40;opacity:0;transition:all .25s;pointer-events:none;max-width:90%;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.install{display:flex;gap:12px;align-items:center;background:var(--blue-soft);border-radius:var(--radius);padding:12px 14px;margin-top:18px;font-size:14px}
+.install b{display:block;font-size:15px}
+
+.pwform{width:100%;max-width:360px;margin-top:26px}
+.pwform .seg{background:rgba(118,118,128,.28);margin:0 0 16px}
+.pwform .seg button{color:#f2f2f7}
+.pwform .seg button.on{background:#636366;box-shadow:none}
+.pwin{width:100%;padding:15px 16px;border-radius:12px;border:0;background:#2c2c2e;color:#fff;font-size:17px;outline:none}
+.pwin:focus{box-shadow:0 0 0 2px #3d7bf0}
+.pwform .btn{margin-top:14px}
+.err{color:#ff6961;font-size:15px;min-height:22px;margin-top:10px;text-align:center}
+.spin{display:inline-block;width:18px;height:18px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .8s linear infinite;vertical-align:-3px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.loadbar{position:fixed;top:0;left:0;right:0;height:3px;background:var(--blue);z-index:50;transform-origin:left;animation:lb 1s ease-in-out infinite}
+@keyframes lb{0%{transform:scaleX(0)}60%{transform:scaleX(.8)}100%{transform:scaleX(1);opacity:0}}
+.demo{background:#ff9500;color:#000;font-size:13px;text-align:center;padding:6px 10px;font-weight:600}
+.top-row .acts{display:flex;gap:16px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:-6px 0 16px}
+.chip{background:var(--card);border-radius:10px;padding:7px 11px;font-size:13px;color:var(--sub)}
+.chip b{color:var(--text);font-size:15px;margin-left:4px;font-variant-numeric:tabular-nums}
+.chip.ot b{color:var(--orange)}
+.k-work,.entry .bar.k-work{background:var(--blue)}.k-college,.entry .bar.k-college{background:#af52de}.k-holiday,.entry .bar.k-holiday{background:var(--green)}.k-sick,.entry .bar.k-sick{background:var(--orange)}
+:root{color-scheme:light dark}
+.login{color-scheme:dark}
+body.dk{background:#1e1e1e}
+.sheet-h b{max-width:58%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
+a.btn{text-decoration:none}
+.field select{text-align-last:right}
+@media (max-width:380px){.seg.wrap button{font-size:12px;padding:7px 0}}
+.hol-dot{width:10px;height:28px;border-radius:4px;flex:none}
+.kind-lbl{display:inline-block;font-size:12px;font-weight:600;padding:1px 7px;border-radius:6px;color:#fff;margin-right:6px;vertical-align:1px}
+.seg.kinds{margin:0 0 14px}
+.quick{display:flex;gap:8px;padding:0 16px 12px}
+.quick button{flex:1;background:var(--fill);border-radius:9px;padding:9px;font-size:15px;font-weight:500;color:var(--blue)}
+.add-row{display:flex;border-top:.5px solid var(--line)}
+.add-row .add{border-top:0;flex:1}
+.add-row .same{color:var(--sub);font-size:14px;padding:10px 16px;white-space:nowrap}
+.search{width:100%;border:0;border-radius:10px;background:var(--fill);padding:10px 12px;font-size:16px;outline:none;color:var(--text);margin-bottom:12px}
+.seg.wrap button{font-size:13px}
+.hidden-soft{display:none}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="scrim hidden" id="scrim"></div>
+<div class="sheet hidden" id="sheet"></div>
+<div class="toast" id="toast"></div>
+<script src="config.js"></script>
+<script>
+"use strict";
+{
+const CFG = window.GS_CONFIG || {};
+const LIVE = !!(CFG.SUPABASE_URL && CFG.SUPABASE_KEY);
+const KEY = "gs-joinery-hours";
+const COMPANY = "G&S Joinery";
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad = n => String(n).padStart(2,"0");
+const iso = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parse = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y, m-1, d); };
+const addDays = (d,n) => { const x = new Date(d); x.setDate(x.getDate()+n); return x; };
+function mondayOf(d){ const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); return addDays(x, -((x.getDay()+6)%7)); }
+const DAYS = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const fmtShort = d => d.toLocaleDateString("en-GB",{day:"numeric",month:"short"});
+const fmtLong = d => d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});
+const ukDate = s => parse(s).toLocaleDateString("en-GB");
+const t5 = t => String(t||"").slice(0,5);
+function mins(t){ if(!t) return 0; const [h,m] = t5(t).split(":").map(Number); return h*60+m; }
+const kindOf = e => e.kind || "work";
+function entryHours(e){
+  if(kindOf(e) !== "work") return Math.max(0, +e.hours || 0);
+  let m = mins(e.finish_time) - mins(e.start_time); if(m < 0) m += 1440; m -= (+e.break_mins||0); return Math.max(0, m)/60;
+}
+const r2 = h => Math.round(h*100)/100;
+const hrs = h => r2(h).toFixed(2).replace(/\.00$/,"").replace(/(\.\d)0$/,"$1");
+const hhmm = h => { const t = Math.round(h*60); return `${Math.floor(t/60)}h ${pad(t%60)}m`; };
+const initials = n => String(n).split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join("");
+const KINDS = {work:"Work", college:"College", holiday:"Holiday", sick:"Sick"};
+const ls = {
+  get(k){ try{ return JSON.parse(localStorage.getItem(KEY+"-"+k)); }catch(e){ return null; } },
+  set(k,v){ try{ v==null ? localStorage.removeItem(KEY+"-"+k) : localStorage.setItem(KEY+"-"+k, JSON.stringify(v)); }catch(e){} }
+};
+function toast(msg){ const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove("show"), 2600); }
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2)+Date.now().toString(36));
+function cleanEntry(e){
+  const work = kindOf(e) === "work";
+  return {staff_id:e.staff_id, date:e.date, kind:kindOf(e),
+    start_time: work ? t5(e.start_time) : null, finish_time: work ? t5(e.finish_time) : null,
+    break_mins: work ? (+e.break_mins||0) : 0, hours: work ? null : (+e.hours||0),
+    job: work ? (e.job||"") : "", notes: e.notes||""};
+}
+
+/* ---------- Supabase (REST, no library) ---------- */
+const R = {
+  base: String(CFG.SUPABASE_URL||"").replace(/\/+$/,""),
+  sess: ls.get("auth"),
+  _ref: null,
+  save(s){ this.sess = s; ls.set("auth", s); },
+  async auth(grant, body){
+    const r = await fetch(`${this.base}/auth/v1/token?grant_type=${grant}`, {method:"POST", headers:{apikey:CFG.SUPABASE_KEY, "Content-Type":"application/json"}, body:JSON.stringify(body)});
+    const j = await r.json().catch(()=>({}));
+    if(!r.ok){ const e = new Error(j.error_description || j.msg || j.message || "Sign-in failed"); e.status = r.status; throw e; }
+    this.save({access:j.access_token, refresh:j.refresh_token, exp:Date.now() + ((j.expires_in||3600) - 60)*1000, email:String((j.user&&j.user.email)||"").toLowerCase()});
+  },
+  async token(force){
+    if(!this.sess) throw Object.assign(new Error("signed-out"),{out:true});
+    if(force || Date.now() > this.sess.exp){
+      if(!this._ref) this._ref = this.auth("refresh_token",{refresh_token:this.sess.refresh}).finally(()=>{ this._ref = null; });
+      try{ await this._ref; }catch(e){ if(e.status>=400 && e.status<500){ this.save(null); throw Object.assign(new Error("signed-out"),{out:true}); } throw e; }
+    }
+    return this.sess.access;
+  },
+  async q(path, opt={}, retry=true){
+    const tok = await this.token();
+    const r = await fetch(`${this.base}/rest/v1/${path}`, {method:opt.method||"GET",
+      headers:{apikey:CFG.SUPABASE_KEY, Authorization:"Bearer "+tok, "Content-Type":"application/json", Prefer:opt.prefer||"return=representation"},
+      body:opt.body ? JSON.stringify(opt.body) : undefined});
+    if(r.status===401 && retry){ await this.token(true); return this.q(path, opt, false); }
+    if(!r.ok){ const j = await r.json().catch(()=>({})); throw new Error(j.message || ("Server error "+r.status)); }
+    const txt = await r.text(); const data = txt ? JSON.parse(txt) : null;
+    if((opt.method==="PATCH"||opt.method==="DELETE") && Array.isArray(data) && !data.length) throw new Error("Not allowed — this week may be locked");
+    return data;
+  }
+};
+const Remote = {
+  role(){ if(!R.sess) return null; return R.sess.email === String(CFG.BOSS_EMAIL).toLowerCase() ? "boss" : "staff"; },
+  async signIn(role, pw){ await R.auth("password",{email: role==="boss" ? CFG.BOSS_EMAIL : CFG.STAFF_EMAIL, password:pw}); },
+  signOut(){ R.save(null); },
+  async load(wk){
+    const a = iso(wk), b = iso(addDays(wk,6));
+    const [staff, entries, weeks, settings] = await Promise.all([
+      R.q("staff?select=*&order=name.asc"),
+      R.q(`entries?select=*&date=gte.${a}&date=lte.${b}&order=date.asc,start_time.asc`),
+      R.q(`weeks?select=*&week_start=eq.${a}`),
+      R.q("settings?select=*")]);
+    return {staff, entries, weeks, settings};
+  },
+  async range(a, b, kind, select="*"){ return R.q(`entries?select=${select}&date=gte.${a}&date=lte.${b}${kind?`&kind=eq.${kind}`:""}&order=date.asc`); },
+  async saveEntry(e){ const body = cleanEntry(e); if(e.id) await R.q(`entries?id=eq.${e.id}`,{method:"PATCH", body}); else await R.q("entries",{method:"POST", body}); },
+  async bulk(list){ if(list.length) await R.q("entries",{method:"POST", prefer:"return=minimal", body:list.map(cleanEntry)}); },
+  async deleteEntry(id){ await R.q(`entries?id=eq.${id}`,{method:"DELETE"}); },
+  async setStatus(sid, wk, status){ await R.q("weeks?on_conflict=staff_id,week_start",{method:"POST", prefer:"resolution=merge-duplicates,return=minimal", body:{staff_id:sid, week_start:iso(wk), status}}); },
+  async saveStaff(s){ const body = {name:s.name, trade:s.trade, holiday_days:+s.holiday_days||0}; if(s.id) await R.q(`staff?id=eq.${s.id}`,{method:"PATCH", body}); else await R.q("staff",{method:"POST", body}); },
+  async removeStaff(id){ await R.q(`staff?id=eq.${id}`,{method:"PATCH", body:{active:false}}); },
+  async saveSetting(k,v){ await R.q("settings?on_conflict=key",{method:"POST", prefer:"resolution=merge-duplicates,return=minimal", body:{key:k, value:String(v)}}); },
+  async everything(){ const [staff,entries,weeks,settings] = await Promise.all([R.q("staff?select=*"), R.q("entries?select=*&order=date.asc"), R.q("weeks?select=*"), R.q("settings?select=*")]); return {staff,entries,weeks,settings}; }
+};
+/* Demo mode: same interface, saved on this device only */
+const Local = {
+  d(){ let x = ls.get("demo"); if(!x){ x = {staff:[{id:"demo-joiner", name:"Demo Joiner", trade:"Joiner", active:true, holiday_days:28}], entries:[], weeks:[], settings:[]}; ls.set("demo", x); } return x; },
+  w(x){ ls.set("demo", x); },
+  role(){ return ls.get("demo-role"); },
+  async signIn(role, pw){ if(pw !== (role==="boss" ? "boss" : "joiner")){ const e = new Error("Wrong password"); e.status = 400; throw e; } ls.set("demo-role", role); },
+  signOut(){ ls.set("demo-role", null); },
+  async load(wk){ const x = this.d(), a = iso(wk), b = iso(addDays(wk,6)); return {staff:x.staff, entries:x.entries.filter(e=>e.date>=a&&e.date<=b), weeks:x.weeks.filter(w=>w.week_start===a), settings:x.settings}; },
+  async range(a, b, kind){ return this.d().entries.filter(e=>e.date>=a && e.date<=b && (!kind || kindOf(e)===kind)); },
+  async saveEntry(e){ const x = this.d(), c = cleanEntry(e); if(e.id) Object.assign(x.entries.find(y=>y.id===e.id), c); else x.entries.push({...c, id:uid()}); this.w(x); },
+  async bulk(list){ const x = this.d(); list.forEach(e=>x.entries.push({...cleanEntry(e), id:uid()})); this.w(x); },
+  async deleteEntry(id){ const x = this.d(); x.entries = x.entries.filter(e=>e.id!==id); this.w(x); },
+  async setStatus(sid, wk, status){ const x = this.d(), a = iso(wk); x.weeks = x.weeks.filter(w=>!(w.staff_id===sid&&w.week_start===a)); x.weeks.push({staff_id:sid, week_start:a, status}); this.w(x); },
+  async saveStaff(s){ const x = this.d(), v = {name:s.name, trade:s.trade, holiday_days:+s.holiday_days||0}; if(s.id) Object.assign(x.staff.find(y=>y.id===s.id), v); else x.staff.push({id:uid(), ...v, active:true}); this.w(x); },
+  async removeStaff(id){ const x = this.d(); x.staff.find(y=>y.id===id).active = false; this.w(x); },
+  async saveSetting(k,v){ const x = this.d(); x.settings = x.settings.filter(s=>s.key!==k); x.settings.push({key:k, value:String(v)}); this.w(x); },
+  async everything(){ return this.d(); }
+};
+const Store = LIVE ? Remote : Local;
+
+/* ---------- state ---------- */
+const S = { role:Store.role(), me:ls.get("me"), tab:null, week:mondayOf(new Date()), loading:false, loginRole:"staff", exportScope:"all",
+            kind:"work", jobPeriod:"month", jobRows:null, jobQ:"", jobLoading:false };
+const DB = { staff:[], entries:[], weeks:{}, settings:{}, hol:{}, jobs:[] };
+const isBoss = () => S.role==="boss";
+const weekStaff = () => DB.staff.filter(s=>s.active!==false || DB.entries.some(e=>e.staff_id===s.id)).sort((a,b)=>a.name.localeCompare(b.name));
+const activeStaff = () => DB.staff.filter(s=>s.active!==false).sort((a,b)=>a.name.localeCompare(b.name));
+const staffById = id => DB.staff.find(s=>s.id===id) || {};
+const staffName = id => staffById(id).name || "Unknown";
+const weekEntries = sid => DB.entries.filter(e=>e.staff_id===sid).sort((x,y)=>(x.date+(x.start_time?t5(x.start_time):"00")).localeCompare(y.date+(y.start_time?t5(y.start_time):"00")));
+const status = sid => DB.weeks[sid] || "draft";
+function SET(){
+  const s = DB.settings, num = (v,d) => (v===undefined || v===null || v==="" || isNaN(+v)) ? d : +v;
+  return {thr:num(s.ot_threshold,39), sat:s.sat_rate||"1.5", sun:s.sun_rate||"2", day:num(s.day_hours,8)||8, hm:num(s.hol_month,1)};
+}
+function holYear(){ const m = SET().hm-1, t = new Date(); let y = t.getFullYear(); if(t.getMonth() < m) y--; return [new Date(y,m,1), addDays(new Date(y+1,m,1),-1)]; }
+function holiday(sid){
+  const allow = +(staffById(sid).holiday_days ?? 28), taken = (DB.hol[sid]||0) / SET().day;
+  return {allow, taken:r2(taken), left:r2(allow - taken)};
+}
+/* Pay breakdown for one person's week */
+function calc(sid){
+  const s = SET(), c = {work:0, college:0, holiday:0, sick:0, basic:0, ot15:0, ot2:0, days:0};
+  let wd = 0, sat = 0, sun = 0; const days = new Set();
+  weekEntries(sid).forEach(e=>{
+    const h = entryHours(e), k = kindOf(e);
+    days.add(e.date);
+    if(k !== "work"){ c[k] += h; return; }
+    c.work += h; const dow = parse(e.date).getDay();
+    if(dow===6) sat += h; else if(dow===0) sun += h; else wd += h;
+  });
+  let pool = wd;
+  const add = (h, rate) => { if(rate==="basic") pool += h; else if(rate==="2") c.ot2 += h; else c.ot15 += h; };
+  add(sat, s.sat); add(sun, s.sun);
+  if(s.thr > 0){ c.basic = Math.min(pool, s.thr); c.ot15 += Math.max(0, pool - s.thr); } else c.basic = pool;
+  c.paid = c.basic + c.ot15 + c.ot2 + c.college + c.holiday;
+  c.total = c.paid + c.sick; c.days = days.size;
+  return c;
+}
+
+async function refresh(quiet){
+  if(!S.role) return render();
+  const my = S.req = (S.req||0) + 1, wk = S.week;
+  S.loading = true; if(!quiet) render();
+  try{
+    const d = await Store.load(wk);
+    if(my !== S.req) return;
+    DB.staff = d.staff||[]; DB.entries = d.entries||[];
+    DB.weeks = {}; (d.weeks||[]).forEach(w=>DB.weeks[w.staff_id] = w.status);
+    DB.settings = {}; (d.settings||[]).forEach(s=>DB.settings[s.key] = s.value);
+    const [ha, hb] = holYear(), t = new Date();
+    const [hol, jobs] = await Promise.all([
+      Store.range(iso(ha), iso(hb), "holiday", "staff_id,hours,kind,date"),
+      Store.range(iso(addDays(t,-120)), iso(addDays(t,30)), "work", "job,kind,date")]);
+    if(my !== S.req) return;
+    DB.hol = {}; (hol||[]).forEach(e=>DB.hol[e.staff_id] = (DB.hol[e.staff_id]||0) + (+e.hours||0));
+    const cnt = {}; (jobs||[]).forEach(e=>{ const j = (e.job||"").trim(); if(j) cnt[j] = (cnt[j]||0)+1; });
+    DB.jobs = Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).slice(0,60);
+  }catch(e){
+    if(my !== S.req) return;
+    if(e.out){ S.role = null; toast("Please sign in again"); }
+    else toast("Can't reach the server — check your signal");
+  }
+  S.loading = false;
+  if(S.role==="staff" && S.me && !activeStaff().some(s=>s.id===S.me)) { S.me = null; ls.set("me", null); }
+  render();
+}
+async function act(fn, ok){
+  try{ await fn(); if(ok) toast(ok); return true; }
+  catch(e){ if(e.out){ S.role = null; render(); toast("Please sign in again"); } else toast(e.message && !/fetch/i.test(e.message) ? e.message : "Couldn't save — check your signal"); return false; }
+}
+
+/* ---------- views ---------- */
+const IC = {
+  clock:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`,
+  exp:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>`,
+  team:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>`,
+  jobs:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>`,
+  staff:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.6.9 2.6 2.6 3 5.2"/></svg>`
+};
+const demoBar = () => LIVE ? "" : `<div class="demo">Demo mode — data stays on this device until the database is connected</div>`;
+
+function render(){
+  const app = $("#app");
+  document.body.classList.toggle("dk", !S.role || (S.role==="staff" && !S.me));
+  if(!S.role){ app.innerHTML = demoBar() + loginView(); return; }
+  if(S.role==="staff" && !S.me){ app.innerHTML = demoBar() + pickView(); return; }
+  if(!S.tab) S.tab = isBoss() ? "team" : "week";
+  const titles = {week:"My Hours", exp:"Export", team:"Team", staff:"Staff", jobs:"Jobs"};
+  const body = {week:myWeekView, team:teamView, staff:staffView, exp:exportView, jobs:jobsView}[S.tab]();
+  const tabs = isBoss() ? [["team","Team",IC.team],["jobs","Jobs",IC.jobs],["exp","Export",IC.exp],["staff","Staff",IC.staff]] : [["week","Hours",IC.clock],["exp","Export",IC.exp]];
+  const who = isBoss() ? "Office · Boss" : esc(staffName(S.me));
+  app.innerHTML = `${demoBar()}${S.loading?`<div class="loadbar"></div>`:""}
+    <header class="top">
+      <div class="top-row"><img src="icon-180.png" alt="">
+        <div class="acts">${isBoss()?"":`<button class="link" data-act="notme">Not you?</button>`}<button class="link" data-act="logout">Sign out</button></div></div>
+      <h1 class="big">${titles[S.tab]}</h1>
+      <div class="who">${who}</div>
+    </header>
+    <main>${body}</main>
+    <nav class="tabbar"><div class="inner">${tabs.map(([k,l,ic])=>`<button class="tab ${S.tab===k?"on":""}" data-tab="${k}">${ic}<span>${l}</span></button>`).join("")}</div></nav>`;
+}
+
+function loginView(){
+  return `<div class="login">
+    <img src="logo.jpg" alt="G&amp;S Joinery">
+    <form class="pwform" id="loginForm" autocomplete="on">
+      <div class="seg"><button type="button" data-lr="staff" class="${S.loginRole==="staff"?"on":""}">Staff</button><button type="button" data-lr="boss" class="${S.loginRole==="boss"?"on":""}">Boss</button></div>
+      <input type="text" name="username" autocomplete="username" value="${S.loginRole==="boss"?"G&amp;S Boss":"G&amp;S Staff"}" class="hidden" readonly>
+      <input class="pwin" id="pw" type="password" autocomplete="current-password" placeholder="${S.loginRole==="boss"?"Boss password":"Staff password"}" required>
+      <button class="btn" type="submit" id="loginBtn">Sign in</button>
+      <div class="err" id="loginErr"></div>
+    </form>
+    ${LIVE ? `<div class="foot">You only need to sign in once on each phone.</div>` : `<div class="foot">Demo passwords — Staff: joiner · Boss: boss</div>`}
+  </div>`;
+}
+function pickView(){
+  const st = activeStaff();
+  return `<div class="login">
+    <img src="icon-180.png" style="width:84px" alt="">
+    <div class="pin-name" style="margin-top:14px">Who are you?</div>
+    <div class="pin-hint" style="margin-bottom:18px">Tap your name. This phone will remember you.</div>
+    <div class="people">${S.loading?`<div class="person"><span class="spin"></span> Loading…</div>` : st.length ? st.map(u=>`<button class="person" data-me="${esc(u.id)}"><div class="avatar">${esc(initials(u.name))}</div><div><div>${esc(u.name)}</div>${u.trade?`<div style="font-size:13px;color:#98989f">${esc(u.trade)}</div>`:""}</div><span class="chev"></span></button>`).join("") : `<div class="person" style="color:#98989f">No staff set up yet — ask the boss to add you</div>`}</div>
+    <button class="link" data-act="logout">Sign out</button>
+  </div>`;
+}
+function ringSVG(frac){
+  const r=38, c=2*Math.PI*r, f=Math.min(1,Math.max(0,frac));
+  return `<svg class="ring" viewBox="0 0 88 88"><circle cx="44" cy="44" r="${r}" stroke="rgba(255,255,255,.15)" stroke-width="9" fill="none"/>
+  <circle cx="44" cy="44" r="${r}" stroke="${frac>1?"#ff9f0a":"#3d7bf0"}" stroke-width="9" fill="none" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-f)}" transform="rotate(-90 44 44)"/>
+  <text x="44" y="49" text-anchor="middle" fill="#fff" font-size="15" font-weight="600">${Math.round(frac*100)}%</text></svg>`;
+}
+function weekNav(){
+  const end = addDays(S.week,6), thisWk = iso(S.week)===iso(mondayOf(new Date()));
+  return `<div class="weeknav"><button data-act="prev" aria-label="Previous week">‹</button>
+    <div class="lbl"><b>${thisWk?"This week":"Week of "+fmtShort(S.week)}</b><span>${fmtShort(S.week)} – ${fmtShort(end)} ${end.getFullYear()}</span></div>
+    <button data-act="next" aria-label="Next week">›</button></div>`;
+}
+const pill = st => `<span class="pill ${st}">${{draft:"Draft",submitted:"Submitted",approved:"Approved"}[st]}</span>`;
+function hero(c){
+  const thr = SET().thr || 40, paidWork = c.basic + c.ot15 + c.ot2;
+  return `<div class="hero">${ringSVG(paidWork/thr)}<div><div class="num">${hrs(c.work)}</div><div class="unit">hours worked · ${c.days} day${c.days===1?"":"s"}</div>${pill(c.st)}</div></div>`;
+}
+function chips(c){
+  const items = [["Basic",c.basic,""],["Overtime ×1.5",c.ot15,"ot"],["Double ×2",c.ot2,"ot"],["College",c.college,""],["Holiday",c.holiday,""],["Sick",c.sick,""]].filter(x=>x[1]>0);
+  return items.length ? `<div class="chips">${items.map(([l,v,cl])=>`<span class="chip ${cl}">${l}<b>${hrs(v)}h</b></span>`).join("")}</div>` : "";
+}
+function entryRow(e, canEdit){
+  const k = kindOf(e), h = entryHours(e);
+  const title = k==="work" ? esc(e.job||"Job not set") : `<span class="kind-lbl k-${k}">${KINDS[k]}</span>${Math.abs(h-SET().day)<0.01?"Full day":Math.abs(h-SET().day/2)<0.01?"Half day":""}`;
+  const sub = k==="work" ? `${t5(e.start_time)}–${t5(e.finish_time)}${+e.break_mins?` · ${+e.break_mins}m break`:""}${e.notes?` · ${esc(e.notes)}`:""}` : esc(e.notes||"");
+  return `<button class="entry" data-edit="${esc(e.id)}" ${canEdit?"":"disabled"}><span class="bar k-${k}"></span><div style="flex:1;min-width:0"><div style="font-weight:500">${title}</div>${sub?`<div style="font-size:14px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${sub}</div>`:""}</div><div style="font-variant-numeric:tabular-nums;font-weight:500">${hrs(h)}h</div></button>`;
+}
+function weekDays(sid, canEdit){
+  const list = weekEntries(sid), today = iso(new Date());
+  return DAYS.map((name,i)=>{
+    const d = addDays(S.week,i), ds = iso(d), es = list.filter(e=>e.date===ds), tot = es.reduce((s,e)=>s+entryHours(e),0);
+    let same = "";
+    if(canEdit && !es.length){
+      for(let j=i-1;j>=0;j--){ const ps = iso(addDays(S.week,j)); if(list.some(e=>e.date===ps && kindOf(e)==="work")){ same = `<button class="same" data-same="${ds}" data-from="${ps}" data-sid="${esc(sid)}">↻ Same as ${DAYS[j].slice(0,3)}</button>`; break; } }
+    }
+    return `<div class="card day ${ds===today?"today":""}">
+      <div class="day-h"><div class="d">${name}<span>${fmtShort(d)}</span></div><div class="h">${tot?hrs(tot)+" h":`<span style="color:var(--sub);font-weight:400">—</span>`}</div></div>
+      ${es.map(e=>entryRow(e, canEdit)).join("")}
+      ${canEdit?`<div class="add-row"><button class="add" data-add="${ds}" data-sid="${esc(sid)}">＋ Add hours</button>${same}</div>`:""}
+    </div>`;
+  }).join("");
+}
+function holidayCard(sid){
+  const h = holiday(sid), [a] = holYear();
+  return `<div class="card" style="margin-bottom:16px"><div class="row"><span class="hol-dot k-holiday"></span><div class="grow"><div class="t">Holiday left</div><div class="s">${hrs(h.taken)} used or booked since 1 ${MONTHS[a.getMonth()].slice(0,3)}</div></div><div class="v"><b style="font-size:20px">${hrs(h.left)}</b> of ${hrs(h.allow)} days</div></div></div>`;
+}
+function myWeekView(){
+  const sid = S.me, st = status(sid), c = {...calc(sid), st}, canEdit = st==="draft";
+  const empty = !weekEntries(sid).length;
+  return `${weekNav()}${hero(c)}${chips(c)}
+    ${canEdit && empty ? `<button class="btn grey" data-act="copyLast" style="margin-bottom:14px">↻ Copy last week's hours</button>` : ""}
+    ${weekDays(sid, canEdit)}
+    <div class="mt stack">
+      ${st==="draft"?`<button class="btn" data-act="submit" ${c.total?"":"disabled"}>Submit week to boss</button>`:
+        st==="submitted"?`<div class="muted">Submitted — waiting for approval. Ask the boss to reopen it if you need to change something.</div>`:
+        `<div class="muted">Approved by the office ✓</div>`}
+    </div>
+    <div class="section-h"><span>Holiday</span></div>${holidayCard(sid)}
+    ${installTip()}`;
+}
+function teamView(){
+  const rows = weekStaff().map(u=>({u, c:calc(u.id), st:status(u.id)}));
+  const all = rows.reduce((s,x)=>s+x.c.work,0), ot = rows.reduce((s,x)=>s+x.c.ot15+x.c.ot2,0);
+  const sub = rows.filter(x=>x.st!=="draft").length, appr = rows.filter(x=>x.st==="approved").length;
+  const extra = c => [c.ot15+c.ot2?`OT ${hrs(c.ot15+c.ot2)}h`:"", c.holiday?`Hol ${hrs(c.holiday)}h`:"", c.college?`College ${hrs(c.college)}h`:"", c.sick?`Sick ${hrs(c.sick)}h`:""].filter(Boolean).join(" · ");
+  return `${weekNav()}
+    <div class="stat"><div><b>${hrs(all)}</b><span>Hours worked</span></div><div><b>${hrs(ot)}</b><span>Overtime</span></div><div><b>${sub}/${rows.length}</b><span>Submitted</span></div></div>
+    <div class="section-h"><span>Staff</span><button class="link" data-act="reload" style="font-size:13px;text-transform:none">Refresh</button></div>
+    <div class="card">${rows.length ? rows.map(({u,c,st})=>`<button class="row" data-emp="${esc(u.id)}"><div class="avatar">${esc(initials(u.name))}</div><div class="grow"><div class="t">${esc(u.name)}</div><div class="s">${esc(extra(c) || u.trade || "")}</div></div><div style="text-align:right"><div class="v"><b>${hrs(c.work)}</b> h</div>${pill(st)}</div><span class="chev"></span></button>`).join("") : `<div class="row muted">No staff yet. Add them in the Staff tab.</div>`}</div>
+    ${sub>appr?`<div class="mt"><button class="btn green" data-act="approveAll">Approve all submitted</button></div>`:""}
+    ${installTip()}`;
+}
+const rateSel = (id, v) => `<select id="${id}">${[["basic","Normal rate"],["1.5","Time and a half"],["2","Double time"]].map(([k,l])=>`<option value="${k}" ${v===k?"selected":""}>${l}</option>`).join("")}</select>`;
+function staffView(){
+  const s = SET();
+  return `<div class="section-h"><span>Staff</span><span>${activeStaff().length}</span></div>
+    <div class="card">${activeStaff().map(u=>{ const h = holiday(u.id); return `<button class="row" data-staff="${esc(u.id)}"><div class="avatar">${esc(initials(u.name))}</div><div class="grow"><div class="t">${esc(u.name)}</div><div class="s">${esc(u.trade||"Employee")}</div></div><div class="v" style="font-size:13px;text-align:right"><b style="font-size:15px">${hrs(h.left)}</b><br>hol. days left</div><span class="chev"></span></button>`; }).join("") || `<div class="row muted">No staff yet</div>`}</div>
+    <div class="mt"><button class="btn" data-act="newStaff">Add employee</button></div>
+    <div class="section-h"><span>Pay rules</span></div>
+    <div class="card">
+      <div class="field"><label>Basic week</label><input id="setThr" type="number" inputmode="decimal" min="0" step="0.5" value="${s.thr}"><span style="color:var(--sub)">h</span></div>
+      <div class="field"><label>Saturday</label>${rateSel("setSat", s.sat)}</div>
+      <div class="field"><label>Sunday</label>${rateSel("setSun", s.sun)}</div>
+      <div class="field"><label>Working day</label><input id="setDay" type="number" inputmode="decimal" min="1" max="24" step="0.25" value="${s.day}"><span style="color:var(--sub)">h</span></div>
+      <div class="field"><label>Holiday year</label><select id="setHm">${MONTHS.map((m,i)=>`<option value="${i+1}" ${s.hm===i+1?"selected":""}>Starts 1 ${m}</option>`).join("")}</select></div>
+    </div>
+    <div class="muted" style="text-align:left;margin-top:8px">Weekday hours over the basic week are paid time and a half. A working day is what a full day's holiday, sick or college day counts as. Set 0 for the basic week to turn overtime off.</div>
+    <div class="section-h"><span>Email exports to</span></div>
+    <div class="card"><div class="field"><label>Email</label><input id="setEmail" type="email" inputmode="email" placeholder="office@gsjoinery.co.uk" value="${esc(DB.settings.email||"")}"></div></div>
+    <div class="section-h"><span>Passwords</span></div>
+    <div class="card"><div class="row"><div class="grow s" style="white-space:normal">${LIVE?"Staff and boss passwords are changed in Supabase → Authentication → Users. Everyone else stays signed in until they sign out.":"In demo mode the passwords are fixed: Staff “joiner”, Boss “boss”."}</div></div></div>
+    <div class="section-h"><span>Data</span></div>
+    <div class="card"><button class="row" data-act="backup"><div class="grow t">Download full backup</div><span class="chev"></span></button></div>`;
+}
+
+/* ---------- Jobs (hours per job) ---------- */
+const PERIODS = [["week","Week"],["month","Month"],["3m","3 months"],["year","Year"],["all","All time"]];
+function jobRange(){
+  const t = new Date(), y = t.getFullYear(), m = t.getMonth();
+  return {week:[mondayOf(t), addDays(mondayOf(t),6)], month:[new Date(y,m,1), new Date(y,m+1,0)], "3m":[addDays(t,-91), addDays(t,7)], year:[new Date(y,0,1), new Date(y,11,31)], all:[new Date(2000,0,1), addDays(t,366)]}[S.jobPeriod];
+}
+const jobKey = j => (j||"").trim().toLowerCase().replace(/\s+/g," ");
+function groupJobs(rows){
+  const m = new Map();
+  (rows||[]).forEach(e=>{
+    const k = jobKey(e.job) || "~none";
+    const g = m.get(k) || {key:k, names:{}, hours:0, people:{}, first:e.date, last:e.date, items:[]};
+    const h = entryHours(e), nm = (e.job||"").trim() || "No job entered";
+    g.names[nm] = (g.names[nm]||0) + 1; g.hours += h; g.people[e.staff_id] = (g.people[e.staff_id]||0) + h;
+    if(e.date < g.first) g.first = e.date; if(e.date > g.last) g.last = e.date; g.items.push(e);
+    m.set(k, g);
+  });
+  return [...m.values()].map(g=>({...g, name:Object.keys(g.names).sort((a,b)=>g.names[b]-g.names[a])[0]})).sort((a,b)=>b.hours-a.hours);
+}
+async function loadJobs(){
+  const [a,b] = jobRange(), my = S.jreq = (S.jreq||0) + 1; S.jobLoading = true; render();
+  let rows = null;
+  const ok = await act(async()=>{ rows = await Store.range(iso(a), iso(b), "work"); });
+  if(my !== S.jreq) return;
+  S.jobRows = ok ? (rows||[]) : []; S.jobLoading = false; if(S.tab==="jobs") render();
+}
+function jobListHtml(){
+  const q = S.jobQ.trim().toLowerCase();
+  const g = groupJobs(S.jobRows).filter(j=>!q || j.name.toLowerCase().includes(q));
+  if(S.jobLoading && !S.jobRows) return `<div class="card"><div class="row muted"><span class="spin"></span>&nbsp; Loading…</div></div>`;
+  if(!g.length) return `<div class="card"><div class="row muted">${q?"No jobs match":"No hours logged in this period"}</div></div>`;
+  return `<div class="card">${g.map(j=>`<button class="row" data-job="${esc(j.key)}"><div class="grow"><div class="t">${esc(j.name)}</div><div class="s">${Object.keys(j.people).length} ${Object.keys(j.people).length===1?"person":"people"} · ${j.first===j.last?fmtShort(parse(j.first)):fmtShort(parse(j.first))+" – "+fmtShort(parse(j.last))}</div></div><div class="v"><b>${hrs(j.hours)}</b> h</div><span class="chev"></span></button>`).join("")}</div>`;
+}
+function jobsView(){
+  if(S.jobRows===null && !S.jobLoading) setTimeout(loadJobs, 0);
+  const g = groupJobs(S.jobRows), tot = g.reduce((s,j)=>s+j.hours,0);
+  return `<div class="seg wrap">${PERIODS.map(([k,l])=>`<button data-period="${k}" class="${S.jobPeriod===k?"on":""}">${l}</button>`).join("")}</div>
+    <div class="stat" style="grid-template-columns:1fr 1fr"><div><b>${hrs(tot)}</b><span>Hours on jobs</span></div><div><b>${g.length}</b><span>Jobs</span></div></div>
+    <input class="search" id="jobSearch" type="search" placeholder="Search jobs or sites" value="${esc(S.jobQ)}">
+    <div id="jobList">${jobListHtml()}</div>
+    <div class="mt"><button class="btn grey" data-act="jobExport" ${g.length && !S.jobLoading?"":"disabled"}>Export job report to Excel</button></div>
+    <div class="muted mt">Counts work hours only. Jobs typed slightly differently (capitals, spaces) are grouped together.</div>`;
+}
+function jobSheet(key){
+  const j = groupJobs(S.jobRows).find(x=>x.key===key); if(!j) return;
+  const ppl = Object.entries(j.people).sort((a,b)=>b[1]-a[1]);
+  openSheet(`<div class="sheet-h"><button data-act="close">Close</button><b style="max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(j.name)}</b><span style="min-width:60px"></span></div>
+    <div class="stat" style="grid-template-columns:1fr 1fr 1fr"><div><b>${hrs(j.hours)}</b><span>Hours</span></div><div><b>${ppl.length}</b><span>People</span></div><div><b>${new Set(j.items.map(e=>e.date)).size}</b><span>Days on site</span></div></div>
+    <div class="section-h"><span>By person</span></div>
+    <div class="card">${ppl.map(([sid,h])=>`<div class="row"><div class="avatar">${esc(initials(staffName(sid)))}</div><div class="grow t">${esc(staffName(sid))}</div><div class="v"><b>${hrs(h)}</b> h</div></div>`).join("")}</div>
+    <div class="section-h"><span>Every entry</span></div>
+    <div class="card">${j.items.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(e=>`<div class="row"><div class="grow"><div class="t">${esc(staffName(e.staff_id))}</div><div class="s">${fmtLong(parse(e.date))} · ${t5(e.start_time)}–${t5(e.finish_time)}</div></div><div class="v"><b>${hrs(entryHours(e))}</b> h</div></div>`).join("")}</div>`);
+}
+
+function exportView(){
+  const scope = isBoss() ? `<div class="section-h"><span>Who</span></div>
+    <div class="card"><div class="field"><label>Staff</label><select id="scope"><option value="all" ${S.exportScope==="all"?"selected":""}>All staff</option>${weekStaff().map(u=>`<option value="${esc(u.id)}" ${S.exportScope===u.id?"selected":""}>${esc(u.name)}</option>`).join("")}</select></div></div>` : "";
+  const rows = exportRows(), tot = rows.reduce((s,r)=>s+r.hours,0);
+  return `${weekNav()}${scope}
+    <div class="section-h"><span>${rows.length} entr${rows.length===1?"y":"ies"} · ${hrs(tot)} h</span></div>
+    <div class="export-grid">
+      <button class="xbtn" data-x="xlsx"><span class="xicon" style="background:#1d6f42">X</span>Excel</button>
+      <button class="xbtn" data-x="doc"><span class="xicon" style="background:#2b579a">W</span>Word</button>
+      <button class="xbtn" data-x="mail"><span class="xicon" style="background:var(--blue)">@</span>Email</button>
+    </div>
+    <div class="muted mt">Exports show basic, overtime, college, holiday and sick hours for each person. Email attaches the Excel file through your phone's share sheet.</div>
+    ${isBoss()?`<div class="muted mt">For hours per job, use the Jobs tab.</div>`:""}`;
+}
+function installTip(){
+  if(window.matchMedia("(display-mode: standalone)").matches || navigator.standalone) return "";
+  return `<div class="install"><img src="icon-180.png" width="40" height="40" style="border-radius:10px" alt=""><div><b>Put it on your home screen</b>iPhone: in Safari tap Share ⇧ then “Add to Home Screen”. Android: in Chrome tap ⋮ then “Add to Home screen”.</div></div>`;
+}
+
+/* ---------- sheets ---------- */
+function openSheet(html){
+  const sh = $("#sheet"), sc = $("#scrim");
+  sh.innerHTML = html; sh.scrollTop = 0; sh.classList.remove("hidden"); sc.classList.remove("hidden");
+  requestAnimationFrame(()=>{ sh.classList.add("show"); sc.classList.add("show"); });
+}
+function closeSheet(){
+  const sh = $("#sheet"), sc = $("#scrim");
+  sh.classList.remove("show"); sc.classList.remove("show");
+  setTimeout(()=>{ if(!sh.classList.contains("show")){ sh.classList.add("hidden"); sc.classList.add("hidden"); sh.innerHTML=""; } }, 300);
+}
+function entrySheet(e0, date, sid){
+  const day = SET().day;
+  const e = e0 || {date, staff_id:sid, kind:"work", start_time:"08:00", finish_time:"16:30", break_mins:30, job:"", notes:"", hours:day};
+  S.editing = {id:e0?e0.id:null, staff_id:e.staff_id, date:e.date};
+  S.kind = kindOf(e);
+  const jobs = [...new Set([...DB.jobs, ...DB.entries.map(x=>x.job).filter(Boolean)])];
+  openSheet(`<div class="sheet-h"><button data-act="close">Cancel</button><b>${e0?"Edit day":"Add hours"}</b><button class="done" data-act="saveEntry">Save</button></div>
+    <div class="muted" style="margin-bottom:10px">${isBoss()?esc(staffName(e.staff_id))+" · ":""}${fmtLong(parse(e.date))}</div>
+    <div class="seg kinds">${Object.entries(KINDS).map(([k,l])=>`<button data-kind="${k}" class="${S.kind===k?"on":""}">${l}</button>`).join("")}</div>
+    <div class="card ${S.kind==="work"?"":"hidden"}" id="workFields">
+      <div class="field"><label>Job / site</label><input id="fJob" list="jobs" placeholder="e.g. 12 Main St – kitchen" value="${esc(e.job)}"><datalist id="jobs">${jobs.map(j=>`<option value="${esc(j)}">`).join("")}</datalist></div>
+      <div class="field"><label>Start</label><input id="fStart" type="time" value="${t5(e.start_time)||"08:00"}"></div>
+      <div class="field"><label>Finish</label><input id="fEnd" type="time" value="${t5(e.finish_time)||"16:30"}"></div>
+      <div class="field"><label>Break</label><select id="fBrk">${[0,15,30,45,60,90].map(b=>`<option value="${b}" ${+e.break_mins===b?"selected":""}>${b?b+" min":"None"}</option>`).join("")}</select></div>
+    </div>
+    <div class="card ${S.kind==="work"?"hidden":""}" id="leaveFields">
+      <div class="field"><label>Hours</label><input id="fHours" type="number" inputmode="decimal" min="0.25" max="24" step="0.25" value="${+e.hours||day}"></div>
+      <div class="quick"><button data-hrs="${day}">Full day (${hrs(day)}h)</button><button data-hrs="${day/2}">Half day (${hrs(day/2)}h)</button></div>
+    </div>
+    <div class="calc" id="calc"></div>
+    <div class="card"><div class="field"><textarea id="fNotes" placeholder="Notes (optional) — materials, travel, reason">${esc(e.notes)}</textarea></div></div>
+    ${e0?`<div class="mt"><button class="btn red" data-act="delEntry">Delete entry</button></div>`:""}`);
+  updCalc();
+}
+function curHours(){ return S.kind==="work" ? entryHours({kind:"work", start_time:$("#fStart").value, finish_time:$("#fEnd").value, break_mins:$("#fBrk").value}) : (+$("#fHours").value||0); }
+function updCalc(){ const c = $("#calc"); if(c) c.innerHTML = `<b>${hhmm(curHours())}</b><br>${S.kind==="work"?"worked":KINDS[S.kind].toLowerCase()}`; }
+function empSheet(sid){
+  S.reviewing = sid;
+  const st = status(sid), c = {...calc(sid), st}, h = holiday(sid);
+  openSheet(`<div class="sheet-h"><button data-act="close">Close</button><b>${esc(staffName(sid))}</b><span style="min-width:60px"></span></div>
+    ${hero(c)}${chips(c)}
+    ${weekDays(sid, true)}
+    <div class="muted" style="margin:6px 0 0">Holiday left this year: <b style="color:var(--text)">${hrs(h.left)} of ${hrs(h.allow)} days</b></div>
+    <div class="mt stack">
+      ${st!=="approved"?`<button class="btn green" data-act="approve">Approve week</button>`:""}
+      ${st!=="draft"?`<button class="btn grey" data-act="reopen">Reopen for changes</button>`:""}
+    </div>`);
+}
+function staffSheet(id){
+  const u = id ? staffById(id) : {name:"", trade:"Joiner", holiday_days:28};
+  S.staffEditing = id || null;
+  const h = id ? holiday(id) : null;
+  openSheet(`<div class="sheet-h"><button data-act="close">Cancel</button><b>${id?"Edit employee":"New employee"}</b><button class="done" data-act="saveStaff">Save</button></div>
+    <div class="card">
+      <div class="field"><label>Name</label><input id="uName" placeholder="Full name" value="${esc(u.name)}" autocomplete="off"></div>
+      <div class="field"><label>Role</label><input id="uTrade" placeholder="Joiner, Apprentice…" value="${esc(u.trade||"")}"></div>
+      <div class="field"><label>Holiday</label><input id="uHol" type="number" inputmode="decimal" min="0" step="0.5" value="${+(u.holiday_days ?? 28)}"><span style="color:var(--sub)">days/yr</span></div>
+    </div>
+    ${h?`<div class="muted mt" style="text-align:left">Used or booked this holiday year: ${hrs(h.taken)} day${h.taken===1?"":"s"} · ${hrs(h.left)} left</div>`:""}
+    <div class="muted mt" style="text-align:left">28 days is the legal minimum for a 5-day week, including bank holidays. Staff sign in with the staff password, then tap their name.</div>
+    ${id?`<div class="mt"><button class="btn red" data-act="delStaff">Remove employee</button></div><div class="muted mt" style="text-align:left">Removing hides them from the app. Their past hours are kept.</div>`:""}`);
+}
+
+/* ---------- export ---------- */
+const exportIds = () => !isBoss() ? [S.me] : (S.exportScope==="all" ? weekStaff().map(u=>u.id) : [S.exportScope]);
+function exportRows(){
+  const rows = [];
+  exportIds().forEach(id=> weekEntries(id).forEach(e=>{ const k = kindOf(e); rows.push({name:staffName(id), date:e.date, day:DAYS[(parse(e.date).getDay()+6)%7], type:KINDS[k], job:e.job||"", start:k==="work"?t5(e.start_time):"", end:k==="work"?t5(e.finish_time):"", brk:k==="work"?(+e.break_mins||0):"", hours:r2(entryHours(e)), notes:e.notes||""}); }));
+  return rows;
+}
+function summaryRows(){
+  return exportIds().map(id=>{ const c = calc(id); return {name:staffName(id), days:c.days, basic:r2(c.basic), ot15:r2(c.ot15), ot2:r2(c.ot2), college:r2(c.college), holiday:r2(c.holiday), sick:r2(c.sick), paid:r2(c.paid), status:status(id)}; }).filter(s=>s.days);
+}
+const SUM_HEAD = ["Employee","Days","Basic","OT ×1.5","OT ×2","College","Holiday","Sick","Total paid","Status"];
+const sumArr = s => [s.name, s.days, s.basic, s.ot15, s.ot2, s.college, s.holiday, s.sick, s.paid, s.status[0].toUpperCase()+s.status.slice(1)];
+const DET_HEAD = ["Employee","Day","Date","Type","Job / site","Start","Finish","Break (min)","Hours","Notes"];
+const detArr = r => [r.name, r.day, ukDate(r.date), r.type, r.job, r.start, r.end, r.brk, r.hours, r.notes];
+function fileBase(prefix){
+  const who = !isBoss() ? staffName(S.me) : S.exportScope==="all" ? "All staff" : staffName(S.exportScope);
+  return `GS Joinery ${prefix||"Timesheet"} ${who} wc ${iso(S.week)}`.replace(/[^A-Za-z0-9 ._-]/g,"");
+}
+
+/* Minimal native .xlsx writer (no libraries, works offline) */
+const CRC = (()=>{ const t = new Uint32Array(256); for(let n=0;n<256;n++){ let c = n; for(let k=0;k<8;k++) c = c&1 ? 0xEDB88320^(c>>>1) : c>>>1; t[n] = c>>>0; } return t; })();
+function crc32(u8){ let c = 0xFFFFFFFF; for(let i=0;i<u8.length;i++) c = CRC[(c^u8[i])&255]^(c>>>8); return (c^0xFFFFFFFF)>>>0; }
+function zip(files){
+  const enc = new TextEncoder(), parts = [], central = []; let off = 0;
+  files.forEach(([name,str])=>{
+    const nb = enc.encode(name), data = typeof str==="string" ? enc.encode(str) : str, crc = crc32(data);
+    const lh = new DataView(new ArrayBuffer(30));
+    lh.setUint32(0,0x04034b50,true); lh.setUint16(4,20,true); lh.setUint32(14,crc,true); lh.setUint32(18,data.length,true); lh.setUint32(22,data.length,true); lh.setUint16(26,nb.length,true);
+    parts.push(new Uint8Array(lh.buffer), nb, data);
+    const ch = new DataView(new ArrayBuffer(46));
+    ch.setUint32(0,0x02014b50,true); ch.setUint16(4,20,true); ch.setUint16(6,20,true); ch.setUint32(16,crc,true); ch.setUint32(20,data.length,true); ch.setUint32(24,data.length,true); ch.setUint16(28,nb.length,true); ch.setUint32(42,off,true);
+    central.push(new Uint8Array(ch.buffer), nb);
+    off += 30 + nb.length + data.length;
+  });
+  const csize = central.reduce((s,a)=>s+a.length,0), e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0,0x06054b50,true); e.setUint16(8,files.length,true); e.setUint16(10,files.length,true); e.setUint32(12,csize,true); e.setUint32(16,off,true);
+  return new Blob([...parts,...central,new Uint8Array(e.buffer)],{type:"application/octet-stream"});
+}
+const xe = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,"");
+function colName(i){ let s = ""; i++; while(i){ const m = (i-1)%26; s = String.fromCharCode(65+m)+s; i = Math.floor((i-1)/26); } return s; }
+const XLSX_TYPE = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+// Each sheet: {name, title, head:[...], rows:[[...]], total:[...]|null, widths:[...]}
+function makeXlsx(sheets){
+  const xml = sh => {
+    const all = [[sh.title], [], sh.head, ...sh.rows, ...(sh.total ? [[], sh.total] : [])];
+    const last = all.length - 1;
+    const dec = sh.dec || [];
+    const st = (ri, v, ci) => ri===0 ? 1 : ri===2 ? 2 : (sh.total && ri===last) ? (typeof v==="number" ? (dec.includes(ci) ? 5 : 3) : 3) : (typeof v==="number" && dec.includes(ci) ? 4 : 0);
+    const body = all.map((r,ri)=>`<row r="${ri+1}">${r.map((v,ci)=>{
+      if(v===""||v==null) return "";
+      const ref = colName(ci)+(ri+1), s = st(ri, v, ci);
+      return typeof v==="number" ? `<c r="${ref}" s="${s}"><v>${v}</v></c>` : `<c r="${ref}" t="inlineStr" s="${s}"><is><t xml:space="preserve">${xe(v)}</t></is></c>`;
+    }).join("")}</row>`).join("");
+    return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView workbookViewId="0"><pane ySplit="3" topLeftCell="A4" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${sh.widths.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join("")}</cols><sheetData>${body}</sheetData><pageMargins left="0.5" right="0.5" top="0.6" bottom="0.6" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>`;
+  };
+  const NS = "http://schemas.openxmlformats.org", n = sheets.length;
+  const styles = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="${NS}/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="0.00;-0.00;&quot;–&quot;"/></numFmts><fonts count="4"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="14"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF1E5BC6"/></patternFill></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="6"><xf/><xf fontId="1" applyFont="1"/><xf fontId="2" fillId="2" applyFont="1" applyFill="1"/><xf fontId="3" applyFont="1"/><xf numFmtId="164" applyNumberFormat="1"/><xf fontId="3" numFmtId="164" applyFont="1" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+  const idx = [...Array(n).keys()];
+  return zip([
+    ["[Content_Types].xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="${NS}/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>${idx.map(i=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("")}<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>`],
+    ["_rels/.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="${NS}/package/2006/relationships"><Relationship Id="rId1" Type="${NS}/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+    ["xl/workbook.xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="${NS}/spreadsheetml/2006/main" xmlns:r="${NS}/officeDocument/2006/relationships"><sheets>${idx.map(i=>`<sheet name="${xe(sheets[i].name)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join("")}</sheets></workbook>`],
+    ["xl/_rels/workbook.xml.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="${NS}/package/2006/relationships">${idx.map(i=>`<Relationship Id="rId${i+1}" Type="${NS}/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join("")}<Relationship Id="rId${n+1}" Type="${NS}/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
+    ["xl/styles.xml", styles],
+    ...idx.map(i=>[`xl/worksheets/sheet${i+1}.xml`, xml(sheets[i])])
+  ]);
+}
+const sumTotal = sums => { const t = k => r2(sums.reduce((a,s)=>a+s[k],0)); return ["Total","",t("basic"),t("ot15"),t("ot2"),t("college"),t("holiday"),t("sick"),t("paid"),""]; };
+function buildXlsx(rows){
+  const title = `${COMPANY} – Timesheet w/c ${ukDate(iso(S.week))}`, sums = summaryRows();
+  const blob = makeXlsx([
+    {name:"Summary", title, head:SUM_HEAD, rows:sums.map(sumArr), total:sumTotal(sums), widths:[32,7,9,10,9,10,10,8,12,12], dec:[2,3,4,5,6,7,8]},
+    {name:"Detail", title, head:DET_HEAD, rows:rows.map(detArr), total:null, widths:[30,12,12,10,36,9,9,12,9,36], dec:[8]}
+  ]);
+  return {blob:new Blob([blob],{type:XLSX_TYPE}), name:fileBase()+".xlsx"};
+}
+function buildJobXlsx(){
+  const g = groupJobs(S.jobRows), [a,b] = jobRange(), label = PERIODS.find(p=>p[0]===S.jobPeriod)[1];
+  const title = `${COMPANY} – Hours per job (${label}${S.jobPeriod==="all"?"":`, ${ukDate(iso(a))} to ${ukDate(iso(b))}`})`;
+  const det = [];
+  g.forEach(j=> Object.entries(j.people).sort((x,y)=>y[1]-x[1]).forEach(([sid,h])=> det.push([j.name, staffName(sid), r2(h)])));
+  const blob = makeXlsx([
+    {name:"Jobs", title, head:["Job / site","Hours","People","Days on site","First day","Last day"], rows:g.map(j=>[j.name, r2(j.hours), Object.keys(j.people).length, new Set(j.items.map(e=>e.date)).size, ukDate(j.first), ukDate(j.last)]), total:["Total", r2(g.reduce((s,j)=>s+j.hours,0)), "", "", "", ""], widths:[36,10,9,13,12,12], dec:[1]},
+    {name:"By person", title, head:["Job / site","Employee","Hours"], rows:det, total:null, widths:[36,24,10], dec:[2]},
+    {name:"Every entry", title, head:["Job / site","Employee","Date","Start","Finish","Break (min)","Hours","Notes"], rows:g.flatMap(j=>j.items.map(e=>[j.name, staffName(e.staff_id), ukDate(e.date), t5(e.start_time), t5(e.finish_time), +e.break_mins||0, r2(entryHours(e)), e.notes||""])), total:null, widths:[36,22,12,9,9,12,9,30], dec:[6]}
+  ]);
+  return {blob:new Blob([blob],{type:XLSX_TYPE}), name:`GS Joinery Hours per job ${label} ${iso(new Date())}.xlsx`.replace(/[^A-Za-z0-9 ._-]/g,"")};
+}
+/* Real Word .docx (opens in Word, Pages, Google Docs) */
+let LOGO_BYTES = null;
+const LOGO_SRC = "icon-180.png";
+(async()=>{ try{
+  if(LOGO_SRC.startsWith("data:")){ const bin = atob(LOGO_SRC.split(",")[1]); LOGO_BYTES = Uint8Array.from(bin, c=>c.charCodeAt(0)); }
+  else { LOGO_BYTES = new Uint8Array(await (await fetch(LOGO_SRC)).arrayBuffer()); }
+}catch(e){} })();
+function buildDoc(rows){
+  const sums = summaryRows(), tot = sumTotal(sums);
+  const W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"';
+  const fmt = (v,i,isDays) => typeof v==="number" ? (isDays ? String(v) : (v ? hrs(v) : "–")) : String(v ?? "");
+  const run = (t, o={}) => `<w:r><w:rPr>${o.b?"<w:b/>":""}${o.color?`<w:color w:val="${o.color}"/>`:""}<w:sz w:val="${o.sz||18}"/></w:rPr><w:t xml:space="preserve">${xe(t)}</w:t></w:r>`;
+  const para = (inner, o={}) => `<w:p><w:pPr><w:spacing w:before="${o.before||0}" w:after="${o.after??0}"/>${o.right?'<w:jc w:val="right"/>':""}</w:pPr>${inner}</w:p>`;
+  const cell = (t, o={}) => `<w:tc><w:tcPr>${o.fill?`<w:shd w:val="clear" w:color="auto" w:fill="${o.fill}"/>`:""}</w:tcPr>${para(run(t,{b:o.b, color:o.color, sz:18}),{right:o.right})}</w:tc>`;
+  const B = c => `<w:${c} w:val="single" w:sz="4" w:space="0" w:color="BBBBBB"/>`;
+  const table = (head, body, weights, numCols, totalRow) => {
+    const total = 15138, sum = weights.reduce((a,b)=>a+b,0);
+    return `<w:tbl><w:tblPr><w:tblW w:w="${total}" w:type="dxa"/><w:tblLayout w:type="fixed"/><w:tblBorders>${["top","left","bottom","right","insideH","insideV"].map(B).join("")}</w:tblBorders><w:tblCellMar><w:top w:w="40" w:type="dxa"/><w:left w:w="90" w:type="dxa"/><w:bottom w:w="40" w:type="dxa"/><w:right w:w="90" w:type="dxa"/></w:tblCellMar></w:tblPr>
+      <w:tblGrid>${weights.map(x=>`<w:gridCol w:w="${Math.round(total*x/sum)}"/>`).join("")}</w:tblGrid>
+      <w:tr><w:trPr><w:tblHeader/></w:trPr>${head.map((t,i)=>cell(t,{b:1,color:"FFFFFF",fill:"1E5BC6",right:numCols.includes(i)})).join("")}</w:tr>
+      ${body.map((r,ri)=>`<w:tr>${r.map((v,i)=>cell(v,{right:numCols.includes(i), fill: ri%2 ? "F2F2F7" : ""})).join("")}</w:tr>`).join("")}
+      ${totalRow?`<w:tr>${totalRow.map((v,i)=>cell(v,{b:1,right:numCols.includes(i),fill:"E5E5EA"})).join("")}</w:tr>`:""}</w:tbl>`;
+  };
+  const E = 594360; // logo size in EMU (0.65in)
+  const logo = LOGO_BYTES ? `<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${E}" cy="${E}"/><wp:docPr id="1" name="Logo"/><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="1" name="logo.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rIdLogo"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${E}" cy="${E}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>` : "";
+  const sumBody = sums.map(s=>sumArr(s).map((v,i)=>fmt(v,i,i===1)));
+  const detBody = rows.map(r=>detArr(r).map((v,i)=>fmt(v,i,i===7)));
+  const body = `<w:tbl><w:tblPr><w:tblW w:w="15138" w:type="dxa"/><w:tblBorders><w:top w:val="nil"/><w:left w:val="nil"/><w:bottom w:val="nil"/><w:right w:val="nil"/><w:insideH w:val="nil"/><w:insideV w:val="nil"/></w:tblBorders></w:tblPr><w:tblGrid><w:gridCol w:w="1100"/><w:gridCol w:w="14038"/></w:tblGrid><w:tr>
+      <w:tc><w:tcPr><w:tcW w:w="1100" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr><w:p>${logo}</w:p></w:tc>
+      <w:tc><w:tcPr><w:tcW w:w="14038" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr>${para(run(COMPANY,{b:1,sz:36}))}${para(run(`Weekly timesheet · week commencing ${fmtLong(S.week)} ${S.week.getFullYear()}`,{sz:22,color:"555555"}))}</w:tc></w:tr></w:tbl>
+    ${para(run("Summary (hours)",{b:1,sz:26,color:"1E5BC6"}),{before:240,after:100})}
+    ${table(SUM_HEAD, sumBody, [26,7,9,10,9,10,10,8,11,12], [1,2,3,4,5,6,7,8], tot.map((v,i)=>fmt(v,i,false)))}
+    ${para(run("Detail",{b:1,sz:26,color:"1E5BC6"}),{before:240,after:100})}
+    ${table(DET_HEAD, detBody, [20,12,12,10,30,8,8,9,8,26], [5,6,7,8], null)}
+    ${para(run("Signed (employee): ______________________________          Approved for G&S Joinery: ______________________________",{sz:20}),{before:600})}
+    <w:sectPr><w:pgSz w:w="16838" w:h="11906" w:orient="landscape"/><w:pgMar w:top="850" w:right="850" w:bottom="850" w:left="850" w:header="400" w:footer="400" w:gutter="0"/></w:sectPr>`;
+  const doc = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ${W} xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"><w:body>${body}</w:body></w:document>`;
+  const styles = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles ${W}><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="Calibri"/><w:sz w:val="20"/><w:lang w:val="en-GB"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="0" w:line="240" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style></w:styles>`;
+  const files = [
+    ["[Content_Types].xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>`],
+    ["_rels/.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`],
+    ["word/_rels/document.xml.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rIdStyles" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>${LOGO_BYTES?`<Relationship Id="rIdLogo" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/logo.png"/>`:""}</Relationships>`],
+    ["word/document.xml", doc],
+    ["word/styles.xml", styles],
+    ...(LOGO_BYTES ? [["word/media/logo.png", LOGO_BYTES]] : [])
+  ];
+  return {blob:new Blob([zip(files)],{type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"}), name:fileBase()+".docx"};
+}
+
+function saveFile(f){
+  const file = new File([f.blob], f.name, {type:f.blob.type});
+  if(/iPhone|iPad|Android/i.test(navigator.userAgent) && navigator.canShare && navigator.canShare({files:[file]})){
+    navigator.share({files:[file], title:f.name}).catch(()=>{});
+    return;
+  }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(f.blob); a.download = f.name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 4000); toast("File downloaded");
+}
+async function emailExport(rows){
+  const f = buildXlsx(rows), sums = summaryRows(), tot = sumTotal(sums);
+  const subject = `${COMPANY} timesheet – w/c ${ukDate(iso(S.week))}`;
+  const line = s => `${s.name}: ${hrs(s.paid)} paid hours — basic ${hrs(s.basic)}` + (s.ot15?`, OT×1.5 ${hrs(s.ot15)}`:"") + (s.ot2?`, OT×2 ${hrs(s.ot2)}`:"") + (s.college?`, college ${hrs(s.college)}`:"") + (s.holiday?`, holiday ${hrs(s.holiday)}`:"") + (s.sick?`, sick ${hrs(s.sick)}`:"") + ` [${s.status}]`;
+  const body = `Timesheet for week commencing ${fmtLong(S.week)}\n\n${sums.map(line).join("\n")}\n\nTotal paid hours: ${hrs(tot[8])}\n\nDetail:\n` + rows.map(r=>`${r.name} · ${r.day} ${ukDate(r.date)} · ${r.type}${r.job?" · "+r.job:""}${r.start?` · ${r.start}-${r.end} (${r.brk}m break)`:""} · ${hrs(r.hours)}h`).join("\n") + `\n\nSent from the ${COMPANY} timesheet app`;
+  const file = new File([f.blob], f.name, {type:f.blob.type});
+  if(navigator.canShare && navigator.canShare({files:[file]})){
+    try{ await navigator.share({files:[file], title:subject, text:body}); return; }catch(e){ if(e.name==="AbortError") return; }
+  }
+  S.mail = {f};
+  openSheet(`<div class="sheet-h"><button data-act="close">Close</button><b>Email timesheet</b><span style="min-width:60px"></span></div>
+    <div class="card"><div class="field"><label>To</label><input id="mTo" type="email" placeholder="office@…" value="${esc(DB.settings.email||"")}"></div><div class="field"><label>Subject</label><input id="mSub" value="${esc(subject)}"></div></div>
+    <div class="card mt"><div class="field"><textarea id="mBody" style="min-height:180px;font-size:14px">${esc(body)}</textarea></div></div>
+    <div class="mt stack">
+      <a class="btn" id="mLink" href="#">Open in email app</a>
+      <button class="btn grey" data-act="mailFile">Download Excel to attach</button>
+    </div>`);
+  setMailLink();
+}
+function setMailLink(){
+  const a = $("#mLink"); if(!a) return;
+  a.href = `mailto:${encodeURIComponent($("#mTo").value.trim())}?subject=${encodeURIComponent($("#mSub").value)}&body=${encodeURIComponent($("#mBody").value.slice(0,1800))}`;
+}
+
+/* ---------- copying ---------- */
+async function copyLastWeek(btn){
+  btn.disabled = true;
+  let src = [];
+  const a = iso(addDays(S.week,-7)), b = iso(addDays(S.week,-1));
+  const ok = await act(async()=>{
+    src = ((await Store.range(a, b)) || []).filter(e=>e.staff_id===S.me && kindOf(e)!=="holiday" && kindOf(e)!=="sick");
+    if(!src.length) return;
+    await Store.bulk(src.map(e=>({...e, date:iso(addDays(parse(e.date),7))})));
+  });
+  if(ok && !src.length){ toast("Nothing to copy from last week"); btn.disabled = false; return; }
+  if(ok){ toast(`Copied ${src.length} entr${src.length===1?"y":"ies"} — check and adjust`); await refresh(true); } else btn.disabled = false;
+}
+async function sameAs(btn){
+  const {same, from, sid} = btn.dataset;
+  const src = DB.entries.filter(e=>e.staff_id===sid && e.date===from && kindOf(e)==="work");
+  btn.disabled = true;
+  if(await act(()=>Store.bulk(src.map(e=>({...e, date:same}))), "Copied")){ if(isBoss() && S.reviewing){ await reviewAgain(); } else await refresh(true); }
+  else btn.disabled = false;
+}
+
+/* ---------- events ---------- */
+let armed = null;
+function confirmTap(btn){
+  if(armed===btn){ armed = null; return true; }
+  armed = btn; btn.dataset.orig = btn.textContent; btn.textContent = "Tap again to confirm";
+  setTimeout(()=>{ if(armed===btn){ armed = null; btn.textContent = btn.dataset.orig; } }, 3500);
+  return false;
+}
+async function reviewAgain(){ await refresh(true); if(S.reviewing && isBoss() && $("#sheet").classList.contains("show")) empSheet(S.reviewing); }
+const afterEdit = () => { if(isBoss() && S.reviewing){ setTimeout(async()=>{ await refresh(true); empSheet(S.reviewing); }, 320); } else refresh(true); };
+
+document.addEventListener("submit", async ev=>{
+  if(ev.target.id!=="loginForm") return;
+  ev.preventDefault();
+  const pw = $("#pw").value, btn = $("#loginBtn"), err = $("#loginErr");
+  if(!pw) return;
+  btn.disabled = true; btn.innerHTML = `<span class="spin"></span>`; err.textContent = "";
+  try{
+    await Store.signIn(S.loginRole, pw);
+    S.role = Store.role(); S.tab = null; S.week = mondayOf(new Date()); S.jobRows = null;
+    await refresh();
+  }catch(e){
+    btn.disabled = false; btn.textContent = "Sign in";
+    err.textContent = e.status && e.status < 500 ? "That password isn't right" : "Can't reach the server — check your signal";
+    $("#pw").select();
+  }
+});
+document.addEventListener("click", async ev=>{
+  const t = ev.target.closest("button");
+  if(!t) return;
+  const d = t.dataset;
+  if(d.lr){ S.loginRole = d.lr; render(); setTimeout(()=>{ const p = $("#pw"); p && p.focus(); },50); return; }
+  if(d.me){ S.me = d.me; ls.set("me", d.me); S.tab = "week"; render(); return; }
+  if(d.tab){ S.tab = d.tab; if(d.tab==="jobs") S.jobRows = null; render(); window.scrollTo(0,0); return; }
+  if(d.kind){ S.kind = d.kind; document.querySelectorAll("[data-kind]").forEach(b=>b.classList.toggle("on", b.dataset.kind===d.kind)); $("#workFields").classList.toggle("hidden", d.kind!=="work"); $("#leaveFields").classList.toggle("hidden", d.kind==="work"); updCalc(); return; }
+  if(d.hrs){ $("#fHours").value = d.hrs; updCalc(); return; }
+  if(d.add){ entrySheet(null, d.add, d.sid); return; }
+  if(d.same){ sameAs(t); return; }
+  if(d.edit){ const e = DB.entries.find(x=>x.id===d.edit); if(e) entrySheet(e); return; }
+  if(d.emp){ empSheet(d.emp); return; }
+  if(d.staff){ staffSheet(d.staff); return; }
+  if(d.period){ S.jobPeriod = d.period; S.jobRows = null; loadJobs(); return; }
+  if(d.job){ jobSheet(d.job); return; }
+  if(d.x){
+    const rows = exportRows();
+    if(!rows.length){ toast("No hours logged for this week"); return; }
+    if(d.x==="xlsx") saveFile(buildXlsx(rows)); else if(d.x==="doc") saveFile(buildDoc(rows)); else emailExport(rows);
+    return;
+  }
+  switch(d.act){
+    case "logout": Store.signOut(); S.role = null; S.tab = null; render(); break;
+    case "notme": S.me = null; ls.set("me", null); S.tab = null; render(); break;
+    case "prev": S.week = addDays(S.week,-7); refresh(); break;
+    case "next": S.week = addDays(S.week,7); refresh(); break;
+    case "reload": refresh(); break;
+    case "close": closeSheet(); break;
+    case "copyLast": copyLastWeek(t); break;
+    case "jobExport": saveFile(buildJobXlsx()); break;
+    case "submit":
+      t.disabled = true;
+      if(await act(()=>Store.setStatus(S.me, S.week, "submitted"), "Week submitted ✓")) await refresh(true); else t.disabled = false;
+      break;
+    case "approve":
+      if(await act(()=>Store.setStatus(S.reviewing, S.week, "approved"), "Week approved ✓")){ closeSheet(); await refresh(true); }
+      break;
+    case "reopen":
+      if(await act(()=>Store.setStatus(S.reviewing, S.week, "draft"), "Reopened for changes")) await reviewAgain();
+      break;
+    case "approveAll": {
+      const subs = weekStaff().filter(u=>status(u.id)==="submitted");
+      if(await act(async()=>{ for(const u of subs) await Store.setStatus(u.id, S.week, "approved"); }, `${subs.length} week${subs.length===1?"":"s"} approved`)) await refresh(true);
+      break; }
+    case "saveEntry": {
+      const rec = {id:S.editing.id, staff_id:S.editing.staff_id, date:S.editing.date, kind:S.kind, notes:$("#fNotes").value.trim()};
+      if(S.kind==="work"){
+        const st = $("#fStart").value, en = $("#fEnd").value;
+        if(!st || !en){ toast("Add a start and finish time"); return; }
+        if(!(curHours() > 0)){ toast("Finish must be after start (allowing for the break)"); return; }
+        Object.assign(rec, {job:$("#fJob").value.trim(), start_time:st, finish_time:en, break_mins:+$("#fBrk").value});
+      } else {
+        const h = +$("#fHours").value;
+        if(!(h > 0 && h <= 24)){ toast("Enter the hours (e.g. 8)"); return; }
+        rec.hours = h;
+      }
+      t.disabled = true;
+      if(await act(()=>Store.saveEntry(rec), "Saved")){ closeSheet(); afterEdit(); } else t.disabled = false;
+      break; }
+    case "delEntry":
+      if(!confirmTap(t)) return;
+      if(await act(()=>Store.deleteEntry(S.editing.id), "Deleted")){ closeSheet(); afterEdit(); }
+      break;
+    case "newStaff": staffSheet(null); break;
+    case "saveStaff": {
+      const name = $("#uName").value.trim(), trade = $("#uTrade").value.trim(), holiday_days = +$("#uHol").value;
+      if(!name){ toast("Enter a name"); return; }
+      if(!(holiday_days >= 0)){ toast("Holiday days must be a number"); return; }
+      if(await act(()=>Store.saveStaff({id:S.staffEditing, name, trade, holiday_days}), "Saved")){ closeSheet(); refresh(true); }
+      break; }
+    case "delStaff":
+      if(!confirmTap(t)) return;
+      if(await act(()=>Store.removeStaff(S.staffEditing), "Employee removed")){ closeSheet(); refresh(true); }
+      break;
+    case "backup": {
+      let all; if(!await act(async()=>{ all = await Store.everything(); })) return;
+      saveFile({blob:new Blob([JSON.stringify(all,null,1)],{type:"application/json"}), name:`GS Joinery timesheet backup ${iso(new Date())}.json`});
+      break; }
+    case "mailFile": saveFile(S.mail.f); break;
+  }
+});
+let emailTimer;
+const SETTING_IDS = {setThr:"ot_threshold", setSat:"sat_rate", setSun:"sun_rate", setDay:"day_hours", setHm:"hol_month"};
+document.addEventListener("input", ev=>{
+  const id = ev.target.id;
+  if(["fStart","fEnd","fBrk","fHours"].includes(id)) updCalc();
+  if(["mTo","mSub","mBody"].includes(id)) setMailLink();
+  if(id==="jobSearch"){ S.jobQ = ev.target.value; $("#jobList").innerHTML = jobListHtml(); }
+  if(id==="setEmail"){ clearTimeout(emailTimer); const v = ev.target.value.trim(); emailTimer = setTimeout(()=>act(()=>Store.saveSetting("email", v)).then(ok=>{ if(ok){ DB.settings.email = v; toast("Email saved"); } }), 900); }
+});
+document.addEventListener("change", async ev=>{
+  const id = ev.target.id;
+  if(id==="scope"){ S.exportScope = ev.target.value; render(); }
+  if(SETTING_IDS[id]){
+    const v = ev.target.value;
+    if(ev.target.type==="number" && !(+v >= 0)){ toast("Enter a number"); return; }
+    if(await act(()=>Store.saveSetting(SETTING_IDS[id], v), "Pay rules saved")){ DB.settings[SETTING_IDS[id]] = v; if(id==="setHm" || id==="setDay") refresh(true); }
+  }
+});
+document.addEventListener("keydown", ev=>{ if(ev.key==="Escape") closeSheet(); });
+$("#scrim").addEventListener("click", closeSheet);
+document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState==="visible" && S.role && !$("#sheet").classList.contains("show")) refresh(true); });
+
+if("serviceWorker" in navigator && location.protocol==="https:") navigator.serviceWorker.register("sw.js").catch(()=>{});
+refresh();
+}
+</script>
+</body>
+</html>
