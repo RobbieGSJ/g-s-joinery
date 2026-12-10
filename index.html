@@ -193,6 +193,73 @@ a.btn{text-decoration:none}
 .search{width:100%;border:0;border-radius:10px;background:var(--fill);padding:10px 12px;font-size:16px;outline:none;color:var(--text);margin-bottom:12px}
 .seg.wrap button{font-size:13px}
 .hidden-soft{display:none}
+/* v3: chart series (validated for colour-blind separation and contrast, light + dark) */
+:root{--s1:#1e5bc6;--s2:#14a08c;--s3:#b060d0;--warnc:#c46a00;--badc:#d70015}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--s1:#3d7bf0;--s2:#1fb39c;--s3:#bf7ae0;--warnc:#ff9f0a;--badc:#ff6961}}
+:root[data-theme=dark]{--s1:#3d7bf0;--s2:#1fb39c;--s3:#bf7ae0;--warnc:#ff9f0a;--badc:#ff6961}
+.k-dayworks,.entry .bar.k-dayworks{background:var(--s2)}
+.dwtag{font-size:12px;font-weight:600;color:var(--s2);margin-right:8px}
+.chip.dw b{color:var(--s2)}
+.tab .ti{position:relative;display:inline-flex}
+.badge{position:absolute;top:-4px;right:-10px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#ff3b30;color:#fff;font-size:11px;font-style:normal;font-weight:700;line-height:17px;text-align:center}
+.card.pad{padding:14px 14px 12px}
+.alert{background:var(--fill);border-radius:12px;padding:10px 14px;font-size:14px;margin-bottom:12px}
+.alert.warn{background:rgba(255,149,0,.14);color:var(--warnc);font-weight:600}
+.jobcard{display:block;width:100%;text-align:left;background:var(--card);border-radius:var(--radius);padding:13px 16px;margin-bottom:10px}
+.jobcard:active{opacity:.75}
+.jc-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.jc-top .t{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jc-top .s{font-size:13px;color:var(--sub);margin-top:1px}
+.jc-top .v{white-space:nowrap;color:var(--sub);font-variant-numeric:tabular-nums}.jc-top .v b{color:var(--text);font-size:18px}
+.jc-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tag{font-size:12px;font-weight:600;padding:2px 8px;border-radius:6px;background:var(--fill);color:var(--sub)}
+.tag.dw{background:rgba(20,160,140,.14);color:var(--s2)}.tag.new{background:rgba(255,149,0,.14);color:var(--warnc)}.tag.done{background:rgba(52,199,89,.16);color:#248a3d}
+.burn{margin-top:10px}
+.burn .track{height:8px;border-radius:4px;background:var(--fill);overflow:hidden}
+.burn .track i{display:block;height:100%;border-radius:4px;background:var(--s1)}
+.burn.warn .track i{background:#ff9500}.burn.over .track i{background:#ff3b30}
+.burn .bl{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--sub);margin-top:5px;font-variant-numeric:tabular-nums}
+.burn.warn .bl span:last-child{color:var(--warnc);font-weight:600}.burn.over .bl span:last-child{color:var(--badc);font-weight:600}
+.col-row .burn{margin-top:6px}.col-row .s{font-size:12px;color:var(--sub);margin-top:3px}
+.burnsvg{width:100%;height:auto;display:block}
+.burnsvg .grid{stroke:var(--line);stroke-width:1}.burnsvg .ax{fill:var(--sub);font-size:10px}
+.burnsvg .line{fill:none;stroke:var(--s1);stroke-width:2;stroke-linejoin:round}.burnsvg .pt{fill:var(--s1);stroke:var(--card);stroke-width:2}
+.burnsvg .budget{stroke:var(--badc);stroke-width:1.5;stroke-dasharray:5 4}.burnsvg .hit{fill:transparent;cursor:pointer}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--sub);margin-bottom:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:4px}
+.kpis div{background:var(--card);border-radius:var(--radius);padding:12px 14px}
+.kpis b{display:block;font-size:26px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}.kpis span{font-size:12px;color:var(--sub)}
+.cols{position:relative;height:190px;margin:4px 0 0 30px}
+.cols .gl{position:absolute;left:0;right:0;border-top:1px solid var(--line)}
+.cols .gl span{position:absolute;left:-30px;top:-8px;width:26px;text-align:right;font-size:10px;color:var(--sub)}
+.colrow{position:absolute;inset:0 0 -20px 0;display:flex;gap:4px;align-items:stretch}
+.col{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;position:relative;padding-bottom:20px}
+.col .cstack{display:flex;flex-direction:column;min-height:0;border-radius:4px 4px 0 0;overflow:hidden}
+.col .cstack i{display:block;flex:none;box-sizing:border-box;min-height:3px}
+.col .cstack i + i{border-top:2px solid var(--card)}
+.row .grow.t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.col .xl{position:absolute;bottom:0;left:-6px;right:-6px;text-align:center;font-size:10px;color:var(--sub);white-space:nowrap}
+.col:active .cstack{opacity:.7}
+.cols + *{margin-top:26px}
+.card.pad .cols{margin-bottom:22px}
+.hbars{display:flex;flex-direction:column;gap:9px}
+.hb{display:block;width:100%;text-align:left}
+.hn{display:block;font-size:13px;margin-bottom:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ht{display:flex;align-items:center;gap:8px}
+.hseg{display:flex;gap:2px;height:14px;min-width:2px;border-radius:0 4px 4px 0;overflow:hidden}
+.hseg i{display:block;min-width:2px}
+.ht b{font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}.ht b em{font-style:normal;color:var(--warnc);font-weight:600}
+.hb:active .hseg{opacity:.7}
+.rs{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;color:#fff;flex:none}
+.rs.expired{background:#ff3b30}.rs.soon{background:#ff9500}.rs.ok{background:#34c759}.rs.none{background:#8e8e93}
+.rlbl{font-size:13px;color:var(--sub);text-align:right;white-space:nowrap}
+.rlbl.expired{color:var(--badc);font-weight:600}.rlbl.soon{color:var(--warnc);font-weight:600}
+.stat b.bad{color:var(--badc)}.stat b.warnc{color:var(--warnc)}
+.quickpick{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.quickpick button{background:var(--card);border-radius:16px;padding:6px 11px;font-size:13px;color:var(--blue)}
+.quickpick button.on{background:var(--blue);color:#fff}
+.tabbar .tab span:last-child{font-size:10px}
 </style>
 </head>
 <body>
@@ -233,7 +300,10 @@ const r2 = h => Math.round(h*100)/100;
 const hrs = h => r2(h).toFixed(2).replace(/\.00$/,"").replace(/(\.\d)0$/,"$1");
 const hhmm = h => { const t = Math.round(h*60); return `${Math.floor(t/60)}h ${pad(t%60)}m`; };
 const initials = n => String(n).split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join("");
-const KINDS = {work:"Work", college:"College", holiday:"Holiday", sick:"Sick"};
+const KINDS = {work:"Work", college:"College", holiday:"Holiday", sick:"Sick", dayworks:"Day works"};
+const DAY_KINDS = ["work","college","holiday","sick"];
+const isTimed = k => k === "work";
+const onJob = k => k === "work" || k === "dayworks";
 const ls = {
   get(k){ try{ return JSON.parse(localStorage.getItem(KEY+"-"+k)); }catch(e){ return null; } },
   set(k,v){ try{ v==null ? localStorage.removeItem(KEY+"-"+k) : localStorage.setItem(KEY+"-"+k, JSON.stringify(v)); }catch(e){} }
@@ -241,11 +311,11 @@ const ls = {
 function toast(msg){ const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove("show"), 2600); }
 const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2)+Date.now().toString(36));
 function cleanEntry(e){
-  const work = kindOf(e) === "work";
-  return {staff_id:e.staff_id, date:e.date, kind:kindOf(e),
+  const k = kindOf(e), work = isTimed(k);
+  return {staff_id:e.staff_id, date:e.date, kind:k,
     start_time: work ? t5(e.start_time) : null, finish_time: work ? t5(e.finish_time) : null,
     break_mins: work ? (+e.break_mins||0) : 0, hours: work ? null : (+e.hours||0),
-    job: work ? (e.job||"") : "", notes: e.notes||""};
+    job: onJob(k) ? (e.job||"").trim() : "", notes: (e.notes||"").trim(), ref: k==="dayworks" ? (e.ref||"").trim() : ""};
 }
 
 /* ---------- Supabase (REST, no library) ---------- */
@@ -295,7 +365,29 @@ const Remote = {
       R.q("settings?select=*")]);
     return {staff, entries, weeks, settings};
   },
-  async range(a, b, kind, select="*"){ return R.q(`entries?select=${select}&date=gte.${a}&date=lte.${b}${kind?`&kind=eq.${kind}`:""}&order=date.asc`); },
+  async range(a, b, kind, select="*"){
+    // Supabase returns at most 1000 rows per request, so page through.
+    const k = !kind ? "" : Array.isArray(kind) ? `&kind=in.(${kind.join(",")})` : `&kind=eq.${kind}`, out = [];
+    for(let off = 0; ; off += 1000){
+      const rows = await R.q(`entries?select=${select}&date=gte.${a}&date=lte.${b}${k}&order=date.asc,id.asc&limit=1000&offset=${off}`) || [];
+      out.push(...rows); if(rows.length < 1000) break;
+    }
+    return out;
+  },
+  async jobs(){ return R.q("jobs?select=*&order=name.asc"); },
+  async budgets(){ return R.q("job_budgets?select=*"); },
+  async records(){ return R.q("records?select=*&order=expires.asc.nullslast"); },
+  async saveJob(j){
+    const body = {name:j.name, client:j.client, status:j.status};
+    let id = j.id;
+    if(id) await R.q(`jobs?id=eq.${id}`,{method:"PATCH", body});
+    else id = (await R.q("jobs",{method:"POST", body}))[0].id;
+    await R.q("job_budgets?on_conflict=job_id",{method:"POST", prefer:"resolution=merge-duplicates,return=minimal", body:{job_id:id, pricing:j.pricing, budget_hours:j.budget_hours, notes:j.notes}});
+    if(j.oldName && j.oldName !== j.name) await R.q(`entries?job=eq.${encodeURIComponent(j.oldName)}`,{method:"PATCH", prefer:"return=minimal", body:{job:j.name}});
+  },
+  async deleteJob(id){ await R.q(`jobs?id=eq.${id}`,{method:"DELETE"}); },
+  async saveRecord(r){ const body = {staff_id:r.staff_id||null, category:r.category, title:r.title, issued:r.issued||null, expires:r.expires||null, notes:r.notes}; if(r.id) await R.q(`records?id=eq.${r.id}`,{method:"PATCH", body}); else await R.q("records",{method:"POST", body}); },
+  async deleteRecord(id){ await R.q(`records?id=eq.${id}`,{method:"DELETE"}); },
   async saveEntry(e){ const body = cleanEntry(e); if(e.id) await R.q(`entries?id=eq.${e.id}`,{method:"PATCH", body}); else await R.q("entries",{method:"POST", body}); },
   async bulk(list){ if(list.length) await R.q("entries",{method:"POST", prefer:"return=minimal", body:list.map(cleanEntry)}); },
   async deleteEntry(id){ await R.q(`entries?id=eq.${id}`,{method:"DELETE"}); },
@@ -303,17 +395,32 @@ const Remote = {
   async saveStaff(s){ const body = {name:s.name, trade:s.trade, holiday_days:+s.holiday_days||0}; if(s.id) await R.q(`staff?id=eq.${s.id}`,{method:"PATCH", body}); else await R.q("staff",{method:"POST", body}); },
   async removeStaff(id){ await R.q(`staff?id=eq.${id}`,{method:"PATCH", body:{active:false}}); },
   async saveSetting(k,v){ await R.q("settings?on_conflict=key",{method:"POST", prefer:"resolution=merge-duplicates,return=minimal", body:{key:k, value:String(v)}}); },
-  async everything(){ const [staff,entries,weeks,settings] = await Promise.all([R.q("staff?select=*"), R.q("entries?select=*&order=date.asc"), R.q("weeks?select=*"), R.q("settings?select=*")]); return {staff,entries,weeks,settings}; }
+  async everything(){ const [staff,entries,weeks,settings,jobs,job_budgets,records] = await Promise.all([R.q("staff?select=*"), this.range("2000-01-01","2999-12-31"), R.q("weeks?select=*"), R.q("settings?select=*"), R.q("jobs?select=*"), R.q("job_budgets?select=*"), R.q("records?select=*")]); return {staff,entries,weeks,settings,jobs,job_budgets,records}; }
 };
 /* Demo mode: same interface, saved on this device only */
 const Local = {
-  d(){ let x = ls.get("demo"); if(!x){ x = {staff:[{id:"demo-joiner", name:"Demo Joiner", trade:"Joiner", active:true, holiday_days:28}], entries:[], weeks:[], settings:[]}; ls.set("demo", x); } return x; },
+  d(){ let x = ls.get("demo"); if(!x){ x = {staff:[{id:"demo-joiner", name:"Demo Joiner", trade:"Joiner", active:true, holiday_days:28}], entries:[], weeks:[], settings:[]}; ls.set("demo", x); } x.jobs = x.jobs || []; x.job_budgets = x.job_budgets || []; x.records = x.records || []; return x; },
   w(x){ ls.set("demo", x); },
   role(){ return ls.get("demo-role"); },
   async signIn(role, pw){ if(pw !== (role==="boss" ? "boss" : "joiner")){ const e = new Error("Wrong password"); e.status = 400; throw e; } ls.set("demo-role", role); },
   signOut(){ ls.set("demo-role", null); },
   async load(wk){ const x = this.d(), a = iso(wk), b = iso(addDays(wk,6)); return {staff:x.staff, entries:x.entries.filter(e=>e.date>=a&&e.date<=b), weeks:x.weeks.filter(w=>w.week_start===a), settings:x.settings}; },
-  async range(a, b, kind){ return this.d().entries.filter(e=>e.date>=a && e.date<=b && (!kind || kindOf(e)===kind)); },
+  async range(a, b, kind){ const ks = !kind ? null : [].concat(kind); return this.d().entries.filter(e=>e.date>=a && e.date<=b && (!ks || ks.includes(kindOf(e)))); },
+  async jobs(){ return this.d().jobs.slice().sort((a,b)=>a.name.localeCompare(b.name)); },
+  async budgets(){ return this.d().job_budgets; },
+  async records(){ return this.d().records; },
+  async saveJob(j){
+    const x = this.d(), key = jobKey(j.name);
+    if(x.jobs.some(o=>o.id!==j.id && jobKey(o.name)===key)){ const e = new Error("There's already a job with that name"); e.db = true; throw e; }
+    let id = j.id;
+    if(id) Object.assign(x.jobs.find(o=>o.id===id), {name:j.name, client:j.client, status:j.status}); else { id = uid(); x.jobs.push({id, name:j.name, client:j.client, status:j.status}); }
+    x.job_budgets = x.job_budgets.filter(b=>b.job_id!==id); x.job_budgets.push({job_id:id, pricing:j.pricing, budget_hours:j.budget_hours, notes:j.notes});
+    if(j.oldName && j.oldName !== j.name) x.entries.forEach(e=>{ if(e.job===j.oldName) e.job = j.name; });
+    this.w(x);
+  },
+  async deleteJob(id){ const x = this.d(); x.jobs = x.jobs.filter(o=>o.id!==id); x.job_budgets = x.job_budgets.filter(b=>b.job_id!==id); this.w(x); },
+  async saveRecord(r){ const x = this.d(), v = {staff_id:r.staff_id||null, category:r.category, title:r.title, issued:r.issued||null, expires:r.expires||null, notes:r.notes}; if(r.id) Object.assign(x.records.find(o=>o.id===r.id), v); else x.records.push({id:uid(), ...v}); this.w(x); },
+  async deleteRecord(id){ const x = this.d(); x.records = x.records.filter(o=>o.id!==id); this.w(x); },
   async saveEntry(e){ const x = this.d(), c = cleanEntry(e); if(e.id) Object.assign(x.entries.find(y=>y.id===e.id), c); else x.entries.push({...c, id:uid()}); this.w(x); },
   async bulk(list){ const x = this.d(); list.forEach(e=>x.entries.push({...cleanEntry(e), id:uid()})); this.w(x); },
   async deleteEntry(id){ const x = this.d(); x.entries = x.entries.filter(e=>e.id!==id); this.w(x); },
@@ -337,6 +444,7 @@ function explain(e){
   if(e.status===405 || e.status===404 && !e.db) return "The request went to the wrong address. Check SUPABASE_URL in config.js: it must start with https:// and end in .supabase.co.";
   if(e.net) return configProblem() || `Can't reach the database at ${CFG.SUPABASE_URL}. If you have signal, check SUPABASE_URL in config.js and that the Supabase project isn't paused.`;
   const m = String(e.message||""), code = String(e.code||"");
+  if(/jobs_name_uq|duplicate key/i.test(m)) return "There's already a job with that name";
   if(/does not exist|schema cache|could not find the table/i.test(m)) return "The database tables aren't there yet. Run setup.sql in Supabase → SQL Editor, then try again. (" + m + ")";
   if(/permission denied/i.test(m)) return "The database refused access. Run setup.sql again in the SQL Editor, and check Integrations → Data API is switched on. (" + m + ")";
   if(/invalid.*credentials/i.test(m) || code==="invalid_credentials") return "That password isn't right";
@@ -349,8 +457,10 @@ function explain(e){
 
 /* ---------- state ---------- */
 const S = { role:Store.role(), me:ls.get("me"), tab:null, week:mondayOf(new Date()), loading:false, loginRole:"staff", exportScope:"all",
-            kind:"work", jobPeriod:"month", jobRows:null, jobQ:"", jobLoading:false };
-const DB = { staff:[], entries:[], weeks:{}, settings:{}, hol:{}, jobs:[] };
+            kind:"work", jobPeriod:"all", jobRows:null, jobQ:"", jobLoading:false, jobShow:"active", insPeriod:"4w", insRows:null, insLoading:false, recFilter:"all" };
+const DB = { staff:[], entries:[], weeks:{}, settings:{}, hol:{}, jobs:[], jobList:[], budgets:{}, records:[] };
+const jobKey = j => (j||"").trim().toLowerCase().replace(/\s+/g," ");
+const jobRec = name => DB.jobList.find(j=>jobKey(j.name)===jobKey(name));
 const isBoss = () => S.role==="boss";
 const weekStaff = () => DB.staff.filter(s=>s.active!==false || DB.entries.some(e=>e.staff_id===s.id)).sort((a,b)=>a.name.localeCompare(b.name));
 const activeStaff = () => DB.staff.filter(s=>s.active!==false).sort((a,b)=>a.name.localeCompare(b.name));
@@ -368,20 +478,23 @@ function holiday(sid){
   return {allow, taken:r2(taken), left:r2(allow - taken)};
 }
 /* Pay breakdown for one person's week */
-function calc(sid){
-  const s = SET(), c = {work:0, college:0, holiday:0, sick:0, basic:0, ot15:0, ot2:0, days:0};
+function calc(sid){ return calcList(weekEntries(sid)); }
+/* Pay breakdown for one person's entries in one week. Day works count as worked (paid) time. */
+function calcList(list){
+  const s = SET(), c = {work:0, dayworks:0, college:0, holiday:0, sick:0, basic:0, ot15:0, ot2:0, days:0};
   let wd = 0, sat = 0, sun = 0; const days = new Set();
-  weekEntries(sid).forEach(e=>{
+  list.forEach(e=>{
     const h = entryHours(e), k = kindOf(e);
     days.add(e.date);
-    if(k !== "work"){ c[k] += h; return; }
-    c.work += h; const dow = parse(e.date).getDay();
+    if(!onJob(k)){ c[k] += h; return; }
+    c[k] += h; const dow = parse(e.date).getDay();
     if(dow===6) sat += h; else if(dow===0) sun += h; else wd += h;
   });
   let pool = wd;
   const add = (h, rate) => { if(rate==="basic") pool += h; else if(rate==="2") c.ot2 += h; else c.ot15 += h; };
   add(sat, s.sat); add(sun, s.sun);
   if(s.thr > 0){ c.basic = Math.min(pool, s.thr); c.ot15 += Math.max(0, pool - s.thr); } else c.basic = pool;
+  c.worked = c.work + c.dayworks;
   c.paid = c.basic + c.ot15 + c.ot2 + c.college + c.holiday;
   c.total = c.paid + c.sick; c.days = days.size;
   return c;
@@ -398,13 +511,20 @@ async function refresh(quiet){
     DB.weeks = {}; (d.weeks||[]).forEach(w=>DB.weeks[w.staff_id] = w.status);
     DB.settings = {}; (d.settings||[]).forEach(s=>DB.settings[s.key] = s.value);
     const [ha, hb] = holYear(), t = new Date();
-    const [hol, jobs] = await Promise.all([
+    const [hol, jobs, jobList, budgets, records] = await Promise.all([
       Store.range(iso(ha), iso(hb), "holiday", "staff_id,hours,kind,date"),
-      Store.range(iso(addDays(t,-120)), iso(addDays(t,30)), "work", "job,kind,date")]);
+      Store.range(iso(addDays(t,-120)), iso(addDays(t,30)), ["work","dayworks"], "job,kind,date"),
+      Store.jobs(),
+      isBoss() ? Store.budgets() : [],
+      isBoss() ? Store.records() : []]);
     if(my !== S.req) return;
     DB.hol = {}; (hol||[]).forEach(e=>DB.hol[e.staff_id] = (DB.hol[e.staff_id]||0) + (+e.hours||0));
+    DB.jobList = jobList || [];
+    DB.budgets = {}; (budgets||[]).forEach(b=>DB.budgets[b.job_id] = b);
+    DB.records = records || [];
     const cnt = {}; (jobs||[]).forEach(e=>{ const j = (e.job||"").trim(); if(j) cnt[j] = (cnt[j]||0)+1; });
-    DB.jobs = Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).slice(0,60);
+    const active = DB.jobList.filter(j=>j.status!=="complete").map(j=>j.name), seen = new Set(active.map(jobKey));
+    DB.jobs = [...active, ...Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).filter(j=>!seen.has(jobKey(j)))].slice(0,80);
   }catch(e){
     if(my !== S.req) return;
     if(e.out){ S.role = null; toast("Please sign in again"); }
@@ -427,7 +547,10 @@ const IC = {
   exp:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>`,
   team:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>`,
   jobs:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>`,
-  staff:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.6.9 2.6 2.6 3 5.2"/></svg>`
+  staff:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.6.9 2.6 2.6 3 5.2"/></svg>`,
+  ins:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>`,
+  rec:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16c.6-1.6 1.7-2.4 3-2.4s2.4.8 3 2.4M14 10h4M14 13.5h4"/></svg>`,
+  set:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>`
 };
 const demoBar = () => (LIVE ? "" : `<div class="demo">Demo mode — data stays on this device until the database is connected</div>`) + (S.role && S.loadErr ? `<div class="demo" style="background:#ff453a;color:#fff">${esc(S.loadErr)} <button class="link" data-act="reload" style="color:#fff;text-decoration:underline;margin-left:6px">Try again</button></div>` : "");
 
@@ -437,9 +560,12 @@ function render(){
   if(!S.role){ app.innerHTML = demoBar() + loginView(); return; }
   if(S.role==="staff" && !S.me){ app.innerHTML = demoBar() + pickView(); return; }
   if(!S.tab) S.tab = isBoss() ? "team" : "week";
-  const titles = {week:"My Hours", exp:"Export", team:"Team", staff:"Staff", jobs:"Jobs"};
-  const body = {week:myWeekView, team:teamView, staff:staffView, exp:exportView, jobs:jobsView}[S.tab]();
-  const tabs = isBoss() ? [["team","Team",IC.team],["jobs","Jobs",IC.jobs],["exp","Export",IC.exp],["staff","Staff",IC.staff]] : [["week","Hours",IC.clock],["exp","Export",IC.exp]];
+  if(isBoss() && !["team","jobs","ins","rec","staff"].includes(S.tab)) S.tab = "team";
+  if(!isBoss() && !["week","exp"].includes(S.tab)) S.tab = "week";
+  const titles = {week:"My Hours", exp:"Export", team:"Team", staff:"Setup", jobs:"Jobs", ins:"Insights", rec:"Records"};
+  const body = {week:myWeekView, team:teamView, staff:staffView, exp:exportView, jobs:jobsView, ins:insightsView, rec:recordsView}[S.tab]();
+  const due = isBoss() ? DB.records.filter(r=>{ const s = recStatus(r); return s.k==="expired" || s.k==="soon"; }).length : 0;
+  const tabs = isBoss() ? [["team","Team",IC.team],["jobs","Jobs",IC.jobs],["ins","Insights",IC.ins],["rec","Records",IC.rec,due],["staff","Setup",IC.set]] : [["week","Hours",IC.clock],["exp","Export",IC.exp]];
   const who = isBoss() ? "Office · Boss" : esc(staffName(S.me));
   app.innerHTML = `${demoBar()}${S.loading?`<div class="loadbar"></div>`:""}
     <header class="top">
@@ -449,7 +575,7 @@ function render(){
       <div class="who">${who}</div>
     </header>
     <main>${body}</main>
-    <nav class="tabbar"><div class="inner">${tabs.map(([k,l,ic])=>`<button class="tab ${S.tab===k?"on":""}" data-tab="${k}">${ic}<span>${l}</span></button>`).join("")}</div></nav>`;
+    <nav class="tabbar"><div class="inner">${tabs.map(([k,l,ic,n])=>`<button class="tab ${S.tab===k?"on":""}" data-tab="${k}"><span class="ti">${ic}${n?`<em class="badge">${n}</em>`:""}</span><span>${l}</span></button>`).join("")}</div></nav>`;
 }
 
 function loginView(){
@@ -491,32 +617,39 @@ function weekNav(){
 const pill = st => `<span class="pill ${st}">${{draft:"Draft",submitted:"Submitted",approved:"Approved"}[st]}</span>`;
 function hero(c){
   const thr = SET().thr || 40, paidWork = c.basic + c.ot15 + c.ot2;
-  return `<div class="hero">${ringSVG(paidWork/thr)}<div><div class="num">${hrs(c.work)}</div><div class="unit">hours worked · ${c.days} day${c.days===1?"":"s"}</div>${pill(c.st)}</div></div>`;
+  return `<div class="hero">${ringSVG(paidWork/thr)}<div><div class="num">${hrs(c.worked)}</div><div class="unit">hours worked · ${c.days} day${c.days===1?"":"s"}</div>${pill(c.st)}</div></div>`;
 }
 function chips(c){
-  const items = [["Basic",c.basic,""],["Overtime ×1.5",c.ot15,"ot"],["Double ×2",c.ot2,"ot"],["College",c.college,""],["Holiday",c.holiday,""],["Sick",c.sick,""]].filter(x=>x[1]>0);
+  const items = [["Basic",c.basic,""],["Overtime ×1.5",c.ot15,"ot"],["Double ×2",c.ot2,"ot"],["Day works",c.dayworks,"dw"],["College",c.college,""],["Holiday",c.holiday,""],["Sick",c.sick,""]].filter(x=>x[1]>0);
   return items.length ? `<div class="chips">${items.map(([l,v,cl])=>`<span class="chip ${cl}">${l}<b>${hrs(v)}h</b></span>`).join("")}</div>` : "";
 }
 function entryRow(e, canEdit){
   const k = kindOf(e), h = entryHours(e);
-  const title = k==="work" ? esc(e.job||"Job not set") : `<span class="kind-lbl k-${k}">${KINDS[k]}</span>${Math.abs(h-SET().day)<0.01?"Full day":Math.abs(h-SET().day/2)<0.01?"Half day":""}`;
-  const sub = k==="work" ? `${t5(e.start_time)}–${t5(e.finish_time)}${+e.break_mins?` · ${+e.break_mins}m break`:""}${e.notes?` · ${esc(e.notes)}`:""}` : esc(e.notes||"");
+  const title = k==="work" ? esc(e.job||"Job not set") : k==="dayworks" ? `${DAYS[(parse(e.date).getDay()+6)%7].slice(0,3)} · ${esc(e.job)}` : `<span class="kind-lbl k-${k}">${KINDS[k]}</span>${Math.abs(h-SET().day)<0.01?"Full day":Math.abs(h-SET().day/2)<0.01?"Half day":""}`;
+  const sub = k==="work" ? `${t5(e.start_time)}–${t5(e.finish_time)}${+e.break_mins?` · ${+e.break_mins}m break`:""}${e.notes?` · ${esc(e.notes)}`:""}` : k==="dayworks" ? esc(e.notes||"") + (e.ref?` · Ref: ${esc(e.ref)}`:"") : esc(e.notes||"");
   return `<button class="entry" data-edit="${esc(e.id)}" ${canEdit?"":"disabled"}><span class="bar k-${k}"></span><div style="flex:1;min-width:0"><div style="font-weight:500">${title}</div>${sub?`<div style="font-size:14px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${sub}</div>`:""}</div><div style="font-variant-numeric:tabular-nums;font-weight:500">${hrs(h)}h</div></button>`;
 }
 function weekDays(sid, canEdit){
-  const list = weekEntries(sid), today = iso(new Date());
+  const all = weekEntries(sid), list = all.filter(e=>kindOf(e)!=="dayworks"), today = iso(new Date());
   return DAYS.map((name,i)=>{
     const d = addDays(S.week,i), ds = iso(d), es = list.filter(e=>e.date===ds), tot = es.reduce((s,e)=>s+entryHours(e),0);
+    const dw = all.filter(e=>e.date===ds && kindOf(e)==="dayworks").reduce((s,e)=>s+entryHours(e),0);
     let same = "";
     if(canEdit && !es.length){
       for(let j=i-1;j>=0;j--){ const ps = iso(addDays(S.week,j)); if(list.some(e=>e.date===ps && kindOf(e)==="work")){ same = `<button class="same" data-same="${ds}" data-from="${ps}" data-sid="${esc(sid)}">↻ Same as ${DAYS[j].slice(0,3)}</button>`; break; } }
     }
     return `<div class="card day ${ds===today?"today":""}">
-      <div class="day-h"><div class="d">${name}<span>${fmtShort(d)}</span></div><div class="h">${tot?hrs(tot)+" h":`<span style="color:var(--sub);font-weight:400">—</span>`}</div></div>
+      <div class="day-h"><div class="d">${name}<span>${fmtShort(d)}</span></div><div class="h">${dw?`<span class="dwtag">+${hrs(dw)}h day works</span>`:""}${tot?hrs(tot)+" h":`<span style="color:var(--sub);font-weight:400">—</span>`}</div></div>
       ${es.map(e=>entryRow(e, canEdit)).join("")}
       ${canEdit?`<div class="add-row"><button class="add" data-add="${ds}" data-sid="${esc(sid)}">＋ Add hours</button>${same}</div>`:""}
     </div>`;
   }).join("");
+}
+function dayworksSection(sid, canEdit){
+  const list = weekEntries(sid).filter(e=>kindOf(e)==="dayworks"), tot = list.reduce((s,e)=>s+entryHours(e),0);
+  return `<div class="section-h"><span>Day works &amp; extras</span><span>${tot?hrs(tot)+" h":""}</span></div>
+    <div class="card">${list.map(e=>entryRow(e, canEdit)).join("") || `<div class="row"><div class="grow s" style="white-space:normal">Extra or variation work for a client — changes, additions, call-backs. Log each piece against its job and day with a description.</div></div>`}
+    ${canEdit?`<div class="add-row"><button class="add" data-dwadd="${esc(sid)}">＋ Add day works</button></div>`:""}</div>`;
 }
 function holidayCard(sid){
   const h = holiday(sid), [a] = holYear();
@@ -528,6 +661,7 @@ function myWeekView(){
   return `${weekNav()}${hero(c)}${chips(c)}
     ${canEdit && empty ? `<button class="btn grey" data-act="copyLast" style="margin-bottom:14px">↻ Copy last week's hours</button>` : ""}
     ${weekDays(sid, canEdit)}
+    ${dayworksSection(sid, canEdit)}
     <div class="mt stack">
       ${st==="draft"?`<button class="btn" data-act="submit" ${c.total?"":"disabled"}>Submit week to boss</button>`:
         st==="submitted"?`<div class="muted">Submitted — waiting for approval. Ask the boss to reopen it if you need to change something.</div>`:
@@ -538,14 +672,16 @@ function myWeekView(){
 }
 function teamView(){
   const rows = weekStaff().map(u=>({u, c:calc(u.id), st:status(u.id)}));
-  const all = rows.reduce((s,x)=>s+x.c.work,0), ot = rows.reduce((s,x)=>s+x.c.ot15+x.c.ot2,0);
+  const all = rows.reduce((s,x)=>s+x.c.worked,0), ot = rows.reduce((s,x)=>s+x.c.ot15+x.c.ot2,0);
   const sub = rows.filter(x=>x.st!=="draft").length, appr = rows.filter(x=>x.st==="approved").length;
-  const extra = c => [c.ot15+c.ot2?`OT ${hrs(c.ot15+c.ot2)}h`:"", c.holiday?`Hol ${hrs(c.holiday)}h`:"", c.college?`College ${hrs(c.college)}h`:"", c.sick?`Sick ${hrs(c.sick)}h`:""].filter(Boolean).join(" · ");
+  const extra = c => [c.ot15+c.ot2?`OT ${hrs(c.ot15+c.ot2)}h`:"", c.dayworks?`DW ${hrs(c.dayworks)}h`:"", c.holiday?`Hol ${hrs(c.holiday)}h`:"", c.college?`College ${hrs(c.college)}h`:"", c.sick?`Sick ${hrs(c.sick)}h`:""].filter(Boolean).join(" · ");
   return `${weekNav()}
     <div class="stat"><div><b>${hrs(all)}</b><span>Hours worked</span></div><div><b>${hrs(ot)}</b><span>Overtime</span></div><div><b>${sub}/${rows.length}</b><span>Submitted</span></div></div>
     <div class="section-h"><span>Staff</span><button class="link" data-act="reload" style="font-size:13px;text-transform:none">Refresh</button></div>
-    <div class="card">${rows.length ? rows.map(({u,c,st})=>`<button class="row" data-emp="${esc(u.id)}"><div class="avatar">${esc(initials(u.name))}</div><div class="grow"><div class="t">${esc(u.name)}</div><div class="s">${esc(extra(c) || u.trade || "")}</div></div><div style="text-align:right"><div class="v"><b>${hrs(c.work)}</b> h</div>${pill(st)}</div><span class="chev"></span></button>`).join("") : `<div class="row muted">No staff yet. Add them in the Staff tab.</div>`}</div>
+    <div class="card">${rows.length ? rows.map(({u,c,st})=>`<button class="row" data-emp="${esc(u.id)}"><div class="avatar">${esc(initials(u.name))}</div><div class="grow"><div class="t">${esc(u.name)}</div><div class="s">${esc(extra(c) || u.trade || "")}</div></div><div style="text-align:right"><div class="v"><b>${hrs(c.worked)}</b> h</div>${pill(st)}</div><span class="chev"></span></button>`).join("") : `<div class="row muted">No staff yet. Add them in the Setup tab.</div>`}</div>
     ${sub>appr?`<div class="mt"><button class="btn green" data-act="approveAll">Approve all submitted</button></div>`:""}
+    <div class="section-h"><span>Export this week</span></div>
+    ${exportBlock()}
     ${installTip()}`;
 }
 const rateSel = (id, v) => `<select id="${id}">${[["basic","Normal rate"],["1.5","Time and a half"],["2","Double time"]].map(([k,l])=>`<option value="${k}" ${v===k?"selected":""}>${l}</option>`).join("")}</select>`;
@@ -571,73 +707,303 @@ function staffView(){
     <div class="card"><button class="row" data-act="backup"><div class="grow t">Download full backup</div><span class="chev"></span></button></div>`;
 }
 
-/* ---------- Jobs (hours per job) ---------- */
-const PERIODS = [["week","Week"],["month","Month"],["3m","3 months"],["year","Year"],["all","All time"]];
-function jobRange(){
-  const t = new Date(), y = t.getFullYear(), m = t.getMonth();
-  return {week:[mondayOf(t), addDays(mondayOf(t),6)], month:[new Date(y,m,1), new Date(y,m+1,0)], "3m":[addDays(t,-91), addDays(t,7)], year:[new Date(y,0,1), new Date(y,11,31)], all:[new Date(2000,0,1), addDays(t,366)]}[S.jobPeriod];
-}
-const jobKey = j => (j||"").trim().toLowerCase().replace(/\s+/g," ");
+/* ---------- Jobs register, budget burn and hours per job ---------- */
+const PRICING = {fixed:"Fixed price", budget:"Budget hours", dayrate:"Day rate"};
+const JOB_SEL = "staff_id,date,kind,job,hours,start_time,finish_time,break_mins,notes,ref";
 function groupJobs(rows){
   const m = new Map();
   (rows||[]).forEach(e=>{
-    const k = jobKey(e.job) || "~none";
-    const g = m.get(k) || {key:k, names:{}, hours:0, people:{}, first:e.date, last:e.date, items:[]};
+    const k = jobKey(e.job) || "~none", dw = kindOf(e)==="dayworks";
+    const g = m.get(k) || {key:k, names:{}, hours:0, base:0, dw:0, people:{}, first:e.date, last:e.date, items:[]};
     const h = entryHours(e), nm = (e.job||"").trim() || "No job entered";
-    g.names[nm] = (g.names[nm]||0) + 1; g.hours += h; g.people[e.staff_id] = (g.people[e.staff_id]||0) + h;
+    g.names[nm] = (g.names[nm]||0) + 1; g.hours += h; if(dw) g.dw += h; else g.base += h;
+    const p = g.people[e.staff_id] || (g.people[e.staff_id] = {base:0, dw:0}); if(dw) p.dw += h; else p.base += h;
     if(e.date < g.first) g.first = e.date; if(e.date > g.last) g.last = e.date; g.items.push(e);
     m.set(k, g);
   });
-  return [...m.values()].map(g=>({...g, name:Object.keys(g.names).sort((a,b)=>g.names[b]-g.names[a])[0]})).sort((a,b)=>b.hours-a.hours);
+  return [...m.values()].map(g=>{ const rec = jobRec(Object.keys(g.names)[0]); return {...g, rec, name: rec ? rec.name : Object.keys(g.names).sort((a,b)=>g.names[b]-g.names[a])[0]}; }).sort((a,b)=>b.hours-a.hours);
 }
-async function loadJobs(){
-  const [a,b] = jobRange(), my = S.jreq = (S.jreq||0) + 1; S.jobLoading = true; render();
+/* Every job in the register plus anything typed that isn't in it yet, with all-time totals */
+function jobsAll(){
+  const g = groupJobs(S.jobRows), byKey = new Map(g.map(x=>[x.key, x]));
+  const empty = key => ({key, names:{}, hours:0, base:0, dw:0, people:{}, first:null, last:null, items:[]});
+  const reg = DB.jobList.map(r=>({...(byKey.get(jobKey(r.name)) || empty(jobKey(r.name))), rec:r, name:r.name}));
+  const regKeys = new Set(reg.map(x=>x.key));
+  return {reg, unlisted: g.filter(x=>!regKeys.has(x.key) && x.key!=="~none"), none: g.find(x=>x.key==="~none")};
+}
+function burn(j){
+  const b = j.rec ? DB.budgets[j.rec.id] : null, budget = b && +b.budget_hours > 0 ? +b.budget_hours : 0;
+  const since = iso(addDays(mondayOf(new Date()), -21));
+  const recent = j.items.filter(e=>kindOf(e)!=="dayworks" && e.date >= since).reduce((s,e)=>s+entryHours(e),0) / 4;
+  const pct = budget ? j.base / budget : 0, left = budget - j.base;
+  return {budget, pricing: b ? b.pricing : "fixed", pct, left, perWeek:recent, weeksLeft: budget && recent > 0 && left > 0 ? left / recent : null};
+}
+function burnBar(bn){
+  if(!bn.budget) return "";
+  const cls = bn.pct > 1 ? "over" : bn.pct >= 0.8 ? "warn" : "";
+  const lbl = bn.pct > 1 ? `⚠ ${hrs(-bn.left)}h over budget` : bn.pct >= 0.8 ? `⚠ ${hrs(bn.left)}h left` : `${hrs(bn.left)}h left`;
+  return `<div class="burn ${cls}"><div class="track"><i style="width:${Math.min(100, bn.pct*100)}%"></i></div><div class="bl"><span>${Math.round(bn.pct*100)}% of ${hrs(bn.budget)}h used</span><span>${lbl}</span></div></div>`;
+}
+async function ensureJobRows(force){
+  if(S.jobRows && !force) return;
+  const my = S.jreq = (S.jreq||0) + 1; S.jobLoading = true;
   let rows = null;
-  const ok = await act(async()=>{ rows = await Store.range(iso(a), iso(b), "work"); });
+  const ok = await act(async()=>{ rows = await Store.range("2000-01-01", iso(addDays(new Date(), 400)), ["work","dayworks"], JOB_SEL); });
   if(my !== S.jreq) return;
-  S.jobRows = ok ? (rows||[]) : []; S.jobLoading = false; if(S.tab==="jobs") render();
+  S.jobRows = ok ? (rows||[]) : []; S.jobLoading = false;
+}
+async function loadJobs(){ render(); await ensureJobRows(true); if(S.tab==="jobs" || S.tab==="ins") render(); }
+function jobCard(j){
+  const bn = burn(j), r = j.rec, ppl = Object.keys(j.people).length;
+  const tag = r ? `<span class="tag">${PRICING[bn.pricing]||"Fixed price"}</span>${r.status==="complete"?`<span class="tag done">Complete</span>`:""}` : `<span class="tag new">Not in register</span>`;
+  return `<button class="jobcard" data-job="${esc(j.key)}">
+    <div class="jc-top"><div style="min-width:0"><div class="t">${esc(j.name)}</div><div class="s">${r&&r.client?esc(r.client)+" · ":""}${ppl} ${ppl===1?"person":"people"}${j.last?" · last "+fmtShort(parse(j.last)):""}</div></div><div class="v"><b>${hrs(j.base)}</b> h</div></div>
+    <div class="jc-tags">${tag}${j.dw?`<span class="tag dw">+${hrs(j.dw)}h day works</span>`:""}</div>
+    ${burnBar(bn)}</button>`;
 }
 function jobListHtml(){
-  const q = S.jobQ.trim().toLowerCase();
-  const g = groupJobs(S.jobRows).filter(j=>!q || j.name.toLowerCase().includes(q));
-  if(S.jobLoading && !S.jobRows) return `<div class="card"><div class="row muted"><span class="spin"></span>&nbsp; Loading…</div></div>`;
-  if(!g.length) return `<div class="card"><div class="row muted">${q?"No jobs match":"No hours logged in this period"}</div></div>`;
-  return `<div class="card">${g.map(j=>`<button class="row" data-job="${esc(j.key)}"><div class="grow"><div class="t">${esc(j.name)}</div><div class="s">${Object.keys(j.people).length} ${Object.keys(j.people).length===1?"person":"people"} · ${j.first===j.last?fmtShort(parse(j.first)):fmtShort(parse(j.first))+" – "+fmtShort(parse(j.last))}</div></div><div class="v"><b>${hrs(j.hours)}</b> h</div><span class="chev"></span></button>`).join("")}</div>`;
+  if(!S.jobRows) return `<div class="card"><div class="row muted"><span class="spin"></span>&nbsp; Loading…</div></div>`;
+  const q = S.jobQ.trim().toLowerCase(), {reg, unlisted} = jobsAll(), match = j => !q || j.name.toLowerCase().includes(q) || (j.rec && (j.rec.client||"").toLowerCase().includes(q));
+  const shown = reg.filter(j=> S.jobShow==="all" || (S.jobShow==="complete" ? j.rec.status==="complete" : j.rec.status!=="complete")).filter(match)
+    .sort((a,b)=> (b.last||"").localeCompare(a.last||"") || a.name.localeCompare(b.name));
+  const un = unlisted.filter(match);
+  return (shown.length ? shown.map(jobCard).join("") : `<div class="card"><div class="row muted">${q?"No jobs match":S.jobShow==="complete"?"No completed jobs yet":"No jobs in the register yet — add one, or add the typed jobs below"}</div></div>`)
+    + (S.jobShow!=="complete" && un.length ? `<div class="section-h"><span>Typed by staff, not in register</span></div><div class="muted" style="text-align:left;margin:-2px 4px 8px">Tap one to add it with a client and budget. Its hours come with it.</div>${un.map(jobCard).join("")}` : "");
 }
 function jobsView(){
   if(S.jobRows===null && !S.jobLoading) setTimeout(loadJobs, 0);
-  const g = groupJobs(S.jobRows), tot = g.reduce((s,j)=>s+j.hours,0);
-  return `<div class="seg wrap">${PERIODS.map(([k,l])=>`<button data-period="${k}" class="${S.jobPeriod===k?"on":""}">${l}</button>`).join("")}</div>
-    <div class="stat" style="grid-template-columns:1fr 1fr"><div><b>${hrs(tot)}</b><span>Hours on jobs</span></div><div><b>${g.length}</b><span>Jobs</span></div></div>
-    <input class="search" id="jobSearch" type="search" placeholder="Search jobs or sites" value="${esc(S.jobQ)}">
+  const {reg} = jobsAll(), active = reg.filter(j=>j.rec.status!=="complete");
+  const month = iso(new Date(new Date().getFullYear(), new Date().getMonth(), 1));
+  const mrows = (S.jobRows||[]).filter(e=>e.date>=month), mb = mrows.filter(e=>kindOf(e)!=="dayworks").reduce((s,e)=>s+entryHours(e),0), md = mrows.filter(e=>kindOf(e)==="dayworks").reduce((s,e)=>s+entryHours(e),0);
+  const over = active.filter(j=>burn(j).pct >= 0.8).length;
+  return `<div class="stat"><div><b>${active.length}</b><span>Active jobs</span></div><div><b>${hrs(mb)}</b><span>Job hours this month</span></div><div><b>${hrs(md)}</b><span>Day works this month</span></div></div>
+    ${over?`<div class="alert warn">⚠ ${over} job${over===1?"":"s"} at 80% or more of budget</div>`:""}
+    <div class="seg">${[["active","Active"],["complete","Complete"],["all","All"]].map(([k,l])=>`<button data-jshow="${k}" class="${S.jobShow===k?"on":""}">${l}</button>`).join("")}</div>
+    <input class="search" id="jobSearch" type="search" placeholder="Search jobs or clients" value="${esc(S.jobQ)}">
     <div id="jobList">${jobListHtml()}</div>
-    <div class="mt"><button class="btn grey" data-act="jobExport" ${g.length && !S.jobLoading?"":"disabled"}>Export job report to Excel</button></div>
-    <div class="muted mt">Counts work hours only. Jobs typed slightly differently (capitals, spaces) are grouped together.</div>`;
+    <div class="mt stack"><button class="btn" data-act="newJob">＋ New job</button><button class="btn grey" data-act="jobExport" ${S.jobRows?"":"disabled"}>Export job report to Excel</button></div>
+    <div class="muted mt">Hours are all-time. Budget burn counts normal hours only; day works are tracked separately as extras.</div>`;
+}
+/* Cumulative normal hours against budget, week by week */
+function burnChart(j, bn){
+  const items = j.items.filter(e=>kindOf(e)!=="dayworks");
+  if(!items.length) return `<div class="row muted">No hours booked yet</div>`;
+  const wk = new Map(); items.forEach(e=>{ const w = iso(mondayOf(parse(e.date))); wk.set(w, (wk.get(w)||0) + entryHours(e)); });
+  const weeks = []; for(let d = mondayOf(parse(j.first)), end = mondayOf(new Date(Math.max(Date.now(), parse(j.last)))); d <= end; d = addDays(d,7)) weeks.push(iso(d));
+  let cum = 0; const pts = weeks.map(w=>(cum += wk.get(w)||0));
+  const W = 340, H = 170, L = 36, R = 10, T = 14, B = 26, top = Math.max(bn.budget || 0, cum) * 1.1 || 1;
+  const x = i => L + (weeks.length===1 ? (W-L-R)/2 : i*(W-L-R)/(weeks.length-1)), y = v => T + (H-T-B)*(1 - v/top);
+  const ticks = [0, top/2, top].map(v=>`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" class="grid"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" class="ax">${Math.round(v)}</text>`).join("");
+  const path = pts.map((v,i)=>`${i?"L":"M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join("");
+  const bud = bn.budget ? `<line x1="${L}" x2="${W-R}" y1="${y(bn.budget)}" y2="${y(bn.budget)}" class="budget"/><text x="${W-R}" y="${y(bn.budget)-5}" text-anchor="end" class="ax">Budget ${hrs(bn.budget)}h</text>` : "";
+  const xl = [0, weeks.length-1].filter((v,i,a)=>a.indexOf(v)===i).map(i=>`<text x="${x(i)}" y="${H-8}" text-anchor="${i===0&&weeks.length>1?"start":i?"end":"middle"}" class="ax">${fmtShort(parse(weeks[i]))}</text>`).join("");
+  const dots = pts.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="9" class="hit" data-tip="w/c ${fmtShort(parse(weeks[i]))}: ${hrs(wk.get(weeks[i])||0)}h that week, ${hrs(v)}h total"/>`).join("");
+  return `<svg class="burnsvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Cumulative hours on this job">${ticks}${bud}<path d="${path}" class="line"/>${pts.length<30?pts.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="3.5" class="pt"/>`).join(""):""}${xl}${dots}</svg>`;
 }
 function jobSheet(key){
-  const j = groupJobs(S.jobRows).find(x=>x.key===key); if(!j) return;
-  const ppl = Object.entries(j.people).sort((a,b)=>b[1]-a[1]);
-  openSheet(`<div class="sheet-h"><button data-act="close">Close</button><b style="max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(j.name)}</b><span style="min-width:60px"></span></div>
-    <div class="stat" style="grid-template-columns:1fr 1fr 1fr"><div><b>${hrs(j.hours)}</b><span>Hours</span></div><div><b>${ppl.length}</b><span>People</span></div><div><b>${new Set(j.items.map(e=>e.date)).size}</b><span>Days on site</span></div></div>
-    <div class="section-h"><span>By person</span></div>
-    <div class="card">${ppl.map(([sid,h])=>`<div class="row"><div class="avatar">${esc(initials(staffName(sid)))}</div><div class="grow t">${esc(staffName(sid))}</div><div class="v"><b>${hrs(h)}</b> h</div></div>`).join("")}</div>
-    <div class="section-h"><span>Every entry</span></div>
-    <div class="card">${j.items.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(e=>`<div class="row"><div class="grow"><div class="t">${esc(staffName(e.staff_id))}</div><div class="s">${fmtLong(parse(e.date))} · ${t5(e.start_time)}–${t5(e.finish_time)}</div></div><div class="v"><b>${hrs(entryHours(e))}</b> h</div></div>`).join("")}</div>`);
+  const {reg, unlisted} = jobsAll(), j = [...reg, ...unlisted].find(x=>x.key===key); if(!j) return;
+  S.jobOpen = key;
+  const bn = burn(j), r = j.rec, b = r ? DB.budgets[r.id] : null;
+  const ppl = Object.entries(j.people).sort((a,c)=>(c[1].base+c[1].dw)-(a[1].base+a[1].dw));
+  const dws = j.items.filter(e=>kindOf(e)==="dayworks").sort((a,c)=>c.date.localeCompare(a.date));
+  openSheet(`<div class="sheet-h"><button data-act="close">Close</button><b>${esc(j.name)}</b><button class="done" data-act="editJob">${r?"Edit":"Add"}</button></div>
+    ${r?`<div class="muted" style="margin:-4px 0 10px">${esc([r.client, PRICING[bn.pricing], r.status==="complete"?"Complete":"Active"].filter(Boolean).join(" · "))}</div>`:`<div class="alert">This job was typed by staff but isn't in the register. Tap <b>Add</b> to give it a client and budget.</div>`}
+    <div class="stat"><div><b>${hrs(j.base)}</b><span>Normal hours</span></div><div><b>${hrs(j.dw)}</b><span>Day works</span></div><div><b>${bn.budget?Math.round(bn.pct*100)+"%":"–"}</b><span>${bn.budget?"Budget used":"No budget set"}</span></div></div>
+    ${bn.budget?`<div class="card pad">${burnBar(bn)}<div class="s" style="margin-top:6px">${bn.perWeek?`Averaging ${hrs(bn.perWeek)}h a week over the last 4 weeks${bn.weeksLeft?(()=>{ const n = Math.max(1, Math.round(bn.weeksLeft)); return ` — about ${n} week${n===1?"":"s"} of budget left at that rate`; })():""}.`:"No hours in the last 4 weeks."}</div></div>`:""}
+    <div class="section-h"><span>Normal hours over time</span></div>
+    <div class="card pad">${burnChart(j, bn)}</div>
+    <div class="section-h"><span>By person</span><span>Normal · Day works</span></div>
+    <div class="card">${ppl.map(([sid,v])=>`<div class="row"><div class="avatar">${esc(initials(staffName(sid)))}</div><div class="grow t">${esc(staffName(sid))}</div><div class="v"><b>${hrs(v.base)}</b> · ${hrs(v.dw)} h</div></div>`).join("") || `<div class="row muted">Nobody has booked time yet</div>`}</div>
+    <div class="section-h"><span>Day works log</span><span>${hrs(j.dw)} h</span></div>
+    <div class="card">${dws.map(e=>`<div class="row" style="align-items:flex-start"><span class="bar k-dayworks" style="width:4px;align-self:stretch;border-radius:2px"></span><div class="grow"><div class="t">${esc(staffName(e.staff_id))} · ${fmtShort(parse(e.date))}</div><div class="s" style="white-space:normal">${esc(e.notes)}${e.ref?`<br>Ref / instructed by: ${esc(e.ref)}`:""}</div></div><div class="v"><b>${hrs(entryHours(e))}</b> h</div></div>`).join("") || `<div class="row muted">No day works logged on this job</div>`}</div>
+    <div class="mt stack">${dws.length?`<button class="btn grey" data-act="dwExport">Export day works for this job (Excel)</button>`:""}</div>`);
+}
+function jobEditSheet(key){
+  const {reg, unlisted} = jobsAll(), j = key ? [...reg, ...unlisted].find(x=>x.key===key) : null;
+  const r = j && j.rec, b = r ? (DB.budgets[r.id] || {}) : {};
+  S.jobEditing = {id:r ? r.id : null, oldName: r ? r.name : null, typed: j && !r ? j.name : null};
+  openSheet(`<div class="sheet-h"><button data-act="close">Cancel</button><b>${r?"Edit job":"New job"}</b><button class="done" data-act="saveJob">Save</button></div>
+    <div class="card">
+      <div class="field"><label>Job / site</label><input id="jName" placeholder="e.g. 14 Hill St – kitchen" value="${esc(r ? r.name : j ? j.name : "")}" autocomplete="off"></div>
+      <div class="field"><label>Client</label><input id="jClient" placeholder="Name or company" value="${esc(r ? r.client : "")}" autocomplete="off"></div>
+      <div class="field"><label>Status</label><select id="jStatus"><option value="active">Active</option><option value="complete" ${r&&r.status==="complete"?"selected":""}>Complete</option></select></div>
+    </div>
+    <div class="section-h"><span>Boss only — staff never see this</span></div>
+    <div class="card">
+      <div class="field"><label>Pricing</label><select id="jPricing">${Object.entries(PRICING).map(([k,l])=>`<option value="${k}" ${(b.pricing||"fixed")===k?"selected":""}>${l}</option>`).join("")}</select></div>
+      <div class="field"><label>Budget</label><input id="jBudget" type="number" inputmode="decimal" min="0" step="1" placeholder="optional" value="${b.budget_hours ?? ""}"><span style="color:var(--sub)">hours</span></div>
+      <div class="field"><textarea id="jNotes" placeholder="Notes — scope, access, contacts, what's included">${esc(b.notes||"")}</textarea></div>
+    </div>
+    <div class="muted mt" style="text-align:left">Set a budget in hours to track burn — e.g. the labour hours you priced a fixed-price job on. No money is stored.${r?" Renaming a job also renames it on hours already booked.":""}</div>
+    ${r?`<div class="mt"><button class="btn red" data-act="delJob">Delete job from register</button></div><div class="muted mt" style="text-align:left">Hours already booked are kept.</div>`:""}`);
 }
 
-function exportView(){
-  const scope = isBoss() ? `<div class="section-h"><span>Who</span></div>
-    <div class="card"><div class="field"><label>Staff</label><select id="scope"><option value="all" ${S.exportScope==="all"?"selected":""}>All staff</option>${weekStaff().map(u=>`<option value="${esc(u.id)}" ${S.exportScope===u.id?"selected":""}>${esc(u.name)}</option>`).join("")}</select></div></div>` : "";
+/* ---------- Insights (boss dashboard) ---------- */
+const INS_PERIODS = [["week","This week"],["4w","4 weeks"],["12w","12 weeks"],["year","This year"]];
+function insRange(){
+  const m = mondayOf(new Date()), end = addDays(m, 6);
+  return {week:[m, end], "4w":[addDays(m,-21), end], "12w":[addDays(m,-77), end], year:[new Date(m.getFullYear(),0,1), new Date(m.getFullYear(),11,31)]}[S.insPeriod];
+}
+async function loadInsights(){
+  const [a,b] = insRange(), my = S.ireq = (S.ireq||0) + 1; S.insLoading = true; render();
+  let rows = null;
+  const ok = await act(async()=>{ [rows] = await Promise.all([Store.range(iso(a), iso(b), null, JOB_SEL), ensureJobRows()]); });
+  if(my !== S.ireq) return;
+  S.insRows = ok ? (rows||[]) : []; S.insLoading = false; if(S.tab==="ins") render();
+}
+const SERIES = [["n","Normal work","var(--s1)"],["d","Day works","var(--s2)"],["l","Leave","var(--s3)"]];
+const seriesOf = e => { const k = kindOf(e); return k==="work" ? "n" : k==="dayworks" ? "d" : "l"; };
+const legend = (keys=["n","d","l"]) => `<div class="legend">${SERIES.filter(s=>keys.includes(s[0])).map(([k,l,c])=>`<span><i style="background:${c}"></i>${l}</span>`).join("")}</div>`;
+function colChart(buckets){
+  const max = Math.max(1, ...buckets.map(b=>b.n+b.d+b.l)), step = max > 160 ? 50 : max > 60 ? 20 : max > 24 ? 10 : 4, top = Math.ceil(max/step)*step;
+  const grid = [0, top/2, top].map(v=>`<div class="gl" style="bottom:${v/top*100}%"><span>${hrs(v)}</span></div>`).join("");
+  const thin = buckets.length > 8;
+  return `<div class="cols">${grid}<div class="colrow">${buckets.map((b,i)=>{ const tot = b.n+b.d+b.l;
+    return `<button class="col" data-tip="${esc(b.tip)}: ${hrs(tot)}h — normal ${hrs(b.n)}, day works ${hrs(b.d)}, leave ${hrs(b.l)}"><div class="cstack" style="height:${tot/top*100}%">${["l","d","n"].filter(k=>b[k]>0).map(k=>`<i style="height:${b[k]/tot*100}%;background:var(--s${k==="n"?1:k==="d"?2:3})"></i>`).join("")}</div><span class="xl">${!thin || i%Math.ceil(buckets.length/7)===0 || i===buckets.length-1 ? esc(b.label) : ""}</span></button>`; }).join("")}</div></div>`;
+}
+function barRows(items, keys){
+  const max = Math.max(1, ...items.map(x=>keys.reduce((s,k)=>s+x[k],0)));
+  return `<div class="hbars">${items.map(x=>{ const tot = keys.reduce((s,k)=>s+x[k],0);
+    return `<button class="hb" data-tip="${esc(x.name)}: ${keys.map(k=>`${SERIES.find(s=>s[0]===k)[1].toLowerCase()} ${hrs(x[k])}h`).join(", ")}${x.ot?`, overtime ${hrs(x.ot)}h`:""}"><span class="hn">${esc(x.name)}</span><span class="ht"><span class="hseg" style="width:${tot/max*100}%">${keys.filter(k=>x[k]>0).map(k=>`<i style="flex:${x[k]};background:var(--s${k==="n"?1:k==="d"?2:3})"></i>`).join("")}</span><b>${hrs(tot)}${x.ot?` <em>· ${hrs(x.ot)} OT</em>`:""}</b></span></button>`; }).join("")}</div>`;
+}
+function insightsView(){
+  if(S.insRows===null && !S.insLoading) setTimeout(loadInsights, 0);
+  const seg = `<div class="seg">${INS_PERIODS.map(([k,l])=>`<button data-insp="${k}" class="${S.insPeriod===k?"on":""}">${l}</button>`).join("")}</div>`;
+  if(!S.insRows) return seg + `<div class="card"><div class="row muted"><span class="spin"></span>&nbsp; Loading…</div></div>`;
+  const rows = S.insRows, [a,b] = insRange();
+  const sum = (list, f) => list.filter(f).reduce((s,e)=>s+entryHours(e),0);
+  const worked = sum(rows, e=>onJob(kindOf(e))), dw = sum(rows, e=>kindOf(e)==="dayworks");
+  const leaveDays = sum(rows, e=>["holiday","sick"].includes(kindOf(e))) / SET().day;
+  // overtime: per person per week
+  const grp = new Map(); rows.forEach(e=>{ const k = e.staff_id+"|"+iso(mondayOf(parse(e.date))); (grp.get(k) || grp.set(k, []).get(k)).push(e); });
+  const otBy = {}; let ot = 0; grp.forEach((list,k)=>{ const c = calcList(list), o = c.ot15 + c.ot2; ot += o; const sid = k.split("|")[0]; otBy[sid] = (otBy[sid]||0) + o; });
+  // time buckets
+  let buckets = [];
+  if(S.insPeriod==="week") buckets = DAYS.map((d,i)=>({key:iso(addDays(a,i)), label:d.slice(0,3), tip:d}));
+  else if(S.insPeriod==="year") buckets = MONTHS.map((m,i)=>({key:`${a.getFullYear()}-${pad(i+1)}`, label:m.slice(0,1), tip:m}));
+  else for(let d = new Date(a); d <= b; d = addDays(d,7)) buckets.push({key:iso(d), label:`${d.getDate()}/${d.getMonth()+1}`, tip:"w/c " + fmtShort(d)});
+  buckets.forEach(x=>{ x.n = 0; x.d = 0; x.l = 0; });
+  const bIndex = new Map(buckets.map((x,i)=>[x.key, i]));
+  rows.forEach(e=>{ const key = S.insPeriod==="week" ? e.date : S.insPeriod==="year" ? e.date.slice(0,7) : iso(mondayOf(parse(e.date))); const i = bIndex.get(key); if(i!==undefined) buckets[i][seriesOf(e)] += entryHours(e); });
+  // per joiner
+  const people = {}; rows.forEach(e=>{ const p = people[e.staff_id] || (people[e.staff_id] = {name:staffName(e.staff_id), n:0, d:0, l:0}); p[seriesOf(e)] += entryHours(e); });
+  const ppl = Object.entries(people).map(([sid,p])=>({...p, ot:otBy[sid]||0})).sort((x,y)=>(y.n+y.d+y.l)-(x.n+x.d+x.l));
+  // per job
+  const jobs = groupJobs(rows.filter(e=>onJob(kindOf(e)))).map(j=>({name:j.name, n:j.base, d:j.dw, l:0}));
+  const topJobs = jobs.slice(0,8); if(jobs.length > 8){ const rest = jobs.slice(8); topJobs.push({name:`${rest.length} other job${rest.length===1?"":"s"}`, n:rest.reduce((s,j)=>s+j.n,0), d:rest.reduce((s,j)=>s+j.d,0), l:0}); }
+  // budgets
+  const {reg} = jobsAll(), budgeted = reg.filter(j=>j.rec.status!=="complete" && burn(j).budget).sort((x,y)=>burn(y).pct-burn(x).pct);
+  // this week's timesheets (week shown on Team tab)
+  const ws = weekStaff(), notSub = ws.filter(u=>status(u.id)==="draft"), subm = ws.filter(u=>status(u.id)==="submitted");
+  const recs = DB.records.map(r=>({r, s:recStatus(r)})).filter(x=>x.s.k==="expired"||x.s.k==="soon").sort((x,y)=>x.s.days-y.s.days);
+  const label = INS_PERIODS.find(p=>p[0]===S.insPeriod)[1].toLowerCase();
+  return `${seg}
+    <div class="kpis">
+      <div><b>${hrs(worked)}</b><span>Hours worked</span></div>
+      <div><b>${hrs(dw)}</b><span>Day works${worked?` · ${Math.round(dw/worked*100)}%`:""}</span></div>
+      <div><b>${hrs(ot)}</b><span>Overtime hours</span></div>
+      <div><b>${hrs(leaveDays)}</b><span>Holiday &amp; sick days</span></div>
+    </div>
+    ${S.insLoading?`<div class="muted"><span class="spin"></span> Updating…</div>`:""}
+    <div class="section-h"><span>Hours ${S.insPeriod==="week"?"by day":S.insPeriod==="year"?"by month":"by week"}, ${label}</span></div>
+    <div class="card pad">${legend()}${colChart(buckets)}</div>
+    <div class="section-h"><span>Hours by joiner, ${label}</span></div>
+    <div class="card pad">${ppl.length ? legend() + barRows(ppl, ["n","d","l"]) : `<div class="muted">No hours logged</div>`}</div>
+    <div class="section-h"><span>Hours by job, ${label}</span></div>
+    <div class="card pad">${topJobs.length ? legend(["n","d"]) + barRows(topJobs, ["n","d"]) : `<div class="muted">No job hours logged</div>`}</div>
+    <div class="section-h"><span>Budget burn — active jobs</span></div>
+    <div class="card">${budgeted.length ? budgeted.map(j=>{ const bn = burn(j); return `<button class="row col-row" data-jobopen="${esc(j.key)}"><div class="grow"><div class="t">${esc(j.name)}</div>${burnBar(bn)}${bn.weeksLeft?`<div class="s">≈ ${Math.max(1,Math.round(bn.weeksLeft))} wk left at ${hrs(bn.perWeek)}h/wk</div>`:""}</div><span class="chev"></span></button>`; }).join("") : `<div class="row"><div class="grow s" style="white-space:normal">No active jobs have a budget yet. Open a job in the Jobs tab and add budget hours to track burn here.</div></div>`}</div>
+    <div class="section-h"><span>Timesheets · w/c ${fmtShort(S.week)}</span></div>
+    <div class="card">${!ws.length ? `<div class="row muted">No staff</div>` : notSub.length || subm.length ? [...notSub.map(u=>`<button class="row" data-emp="${esc(u.id)}"><div class="grow t">${esc(u.name)}</div>${pill("draft")}<span class="s" style="margin-left:6px">not submitted</span></button>`), ...subm.map(u=>`<button class="row" data-emp="${esc(u.id)}"><div class="grow t">${esc(u.name)}</div>${pill("submitted")}<span class="s" style="margin-left:6px">to approve</span></button>`)].join("") : `<div class="row"><div class="grow t">✓ All approved</div></div>`}</div>
+    <div class="section-h"><span>Renewals due</span><button class="link" data-tab="rec" style="font-size:13px;text-transform:none">All records</button></div>
+    <div class="card">${recs.length ? recs.slice(0,8).map(({r,s})=>recRow(r,s)).join("") : `<div class="row"><div class="grow t">✓ Nothing expired or due in the next 60 days</div></div>`}</div>
+    <div class="section-h"><span>Holiday left</span></div>
+    <div class="card">${activeStaff().map(u=>{ const h = holiday(u.id); return `<div class="row"><div class="grow t">${esc(u.name)}</div><div class="v"><b>${hrs(h.left)}</b> of ${hrs(h.allow)} days</div></div>`; }).join("") || `<div class="row muted">No staff</div>`}</div>
+    <div class="muted mt">Tap any bar for its figures. Overtime is worked out per person per week using your pay rules.</div>`;
+}
+
+/* ---------- Records: qualifications, cards, vehicles, insurance, inspections ---------- */
+const REC_CATS = ["Card / qualification","Training","Vehicle","Tools & equipment","Insurance","Other"];
+const REC_TEMPLATES = [
+  ["CSCS card","Card / qualification"],["First aid at work","Training"],["Asbestos awareness","Training"],["Manual handling","Training"],["Working at height","Training"],
+  ["PASMA (mobile towers)","Card / qualification"],["IPAF (MEWPs)","Card / qualification"],["Abrasive wheels","Training"],["SSSTS","Card / qualification"],["SMSTS","Card / qualification"],
+  ["Van MOT","Vehicle"],["Van service","Vehicle"],["Van insurance","Vehicle"],["Van road tax","Vehicle"],
+  ["PAT testing","Tools & equipment"],["Dust extraction (LEV) test","Tools & equipment"],["Ladder inspection","Tools & equipment"],["Fire extinguisher service","Tools & equipment"],
+  ["Employers' liability insurance","Insurance"],["Public liability insurance","Insurance"],["Tool insurance","Insurance"]
+];
+function recStatus(r){
+  if(!r.expires) return {k:"none", days:99999, label:"No expiry"};
+  const t = new Date(); t.setHours(0,0,0,0);
+  const days = Math.round((parse(r.expires) - t) / 864e5);
+  if(days < 0) return {k:"expired", days, label:`Expired ${fmtShort(parse(r.expires))}`};
+  if(days <= 60) return {k:"soon", days, label: days===0 ? "Expires today" : `Due in ${days} day${days===1?"":"s"}`};
+  return {k:"ok", days, label:`Valid to ${parse(r.expires).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}`};
+}
+const REC_ICON = {expired:"✕", soon:"!", ok:"✓", none:"–"};
+function recRow(r, s){
+  return `<button class="row" data-rec="${esc(r.id)}"><span class="rs ${s.k}">${REC_ICON[s.k]}</span><div class="grow"><div class="t">${esc(r.title)}</div><div class="s">${esc(r.staff_id ? staffName(r.staff_id) : "Company")} · ${esc(r.category)}</div></div><span class="rlbl ${s.k}">${esc(s.label)}</span><span class="chev"></span></button>`;
+}
+function recordsView(){
+  const all = DB.records.map(r=>({r, s:recStatus(r)}));
+  const nExp = all.filter(x=>x.s.k==="expired").length, nSoon = all.filter(x=>x.s.k==="soon").length;
+  const shown = all.filter(x=> S.recFilter==="all" || (S.recFilter==="due" ? x.s.k==="soon" : x.s.k==="expired"));
+  const groups = [[null, "Company"], ...DB.staff.filter(s=>s.active!==false || all.some(x=>x.r.staff_id===s.id)).sort((a,b)=>a.name.localeCompare(b.name)).map(s=>[s.id, s.name])];
+  const body = groups.map(([sid,name])=>{ const items = shown.filter(x=>(x.r.staff_id||null)===sid).sort((a,b)=>a.s.days-b.s.days); return items.length ? `<div class="section-h"><span>${esc(name)}</span><span>${items.length}</span></div><div class="card">${items.map(x=>recRow(x.r,x.s)).join("")}</div>` : ""; }).join("");
+  return `<div class="stat"><div><b class="${nExp?"bad":""}">${nExp}</b><span>Expired</span></div><div><b class="${nSoon?"warnc":""}">${nSoon}</b><span>Due in 60 days</span></div><div><b>${all.length}</b><span>Records</span></div></div>
+    <div class="seg">${[["all","All"],["due","Due soon"],["expired","Expired"]].map(([k,l])=>`<button data-recf="${k}" class="${S.recFilter===k?"on":""}">${l}</button>`).join("")}</div>
+    ${body || `<div class="card"><div class="row"><div class="grow s" style="white-space:normal">${all.length ? "Nothing in this filter." : "Keep track of cards, training, van MOT and insurance, tool tests and company insurance — anything with a renewal date you don't want to miss."}</div></div></div>`}
+    <div class="mt"><button class="btn" data-act="newRec">＋ Add record</button></div>
+    <div class="muted mt">Only the boss login can see records. Keep it to names and dates — don't store card numbers, NI numbers or medical details.</div>`;
+}
+function recSheet(id){
+  const r = id ? DB.records.find(x=>x.id===id) : {staff_id:null, category:"Card / qualification", title:"", issued:"", expires:"", notes:""};
+  S.recEditing = id || null;
+  openSheet(`<div class="sheet-h"><button data-act="close">Cancel</button><b>${id?"Edit record":"New record"}</b><button class="done" data-act="saveRec">Save</button></div>
+    ${id?"":`<div class="muted" style="text-align:left;margin:0 4px 8px">Quick pick</div><div class="quickpick">${REC_TEMPLATES.map(([t,c])=>`<button data-tpl="${esc(t)}" data-cat="${esc(c)}">${esc(t)}</button>`).join("")}</div>`}
+    <div class="card">
+      <div class="field"><label>What</label><input id="rTitle" placeholder="e.g. CSCS card" value="${esc(r.title)}" autocomplete="off"></div>
+      <div class="field"><label>Whose</label><select id="rWho"><option value="">Company</option>${DB.staff.filter(s=>s.active!==false || s.id===r.staff_id).sort((a,b)=>a.name.localeCompare(b.name)).map(s=>`<option value="${esc(s.id)}" ${r.staff_id===s.id?"selected":""}>${esc(s.name)}</option>`).join("")}</select></div>
+      <div class="field"><label>Type</label><select id="rCat">${REC_CATS.map(c=>`<option ${r.category===c?"selected":""}>${esc(c)}</option>`).join("")}</select></div>
+      <div class="field"><label>Issued</label><input id="rIssued" type="date" value="${esc(r.issued||"")}"></div>
+      <div class="field"><label>Expires</label><input id="rExp" type="date" value="${esc(r.expires||"")}"></div>
+      <div class="field"><textarea id="rNotes" placeholder="Notes — provider, where the certificate is kept, reminder to book">${esc(r.notes||"")}</textarea></div>
+    </div>
+    <div class="muted mt" style="text-align:left">Leave Expires blank for things that don't run out.</div>
+    ${id?`<div class="mt"><button class="btn red" data-act="delRec">Delete record</button></div>`:""}`);
+}
+
+/* ---------- Day works entry sheet ---------- */
+function dwSheet(e0, sid){
+  const e = e0 || {staff_id:sid, date:iso(addDays(S.week, Math.min(6, Math.max(0, (new Date().getDay()+6)%7)))), kind:"dayworks", hours:1, job:"", notes:"", ref:""};
+  if(!e0 && (iso(new Date()) < iso(S.week) || iso(new Date()) > iso(addDays(S.week,6)))) e.date = iso(S.week);
+  S.editing = {id:e0 ? e0.id : null, staff_id:e.staff_id, date:e.date}; S.kind = "dayworks";
+  openSheet(`<div class="sheet-h"><button data-act="close">Cancel</button><b>${e0?"Edit day works":"Add day works"}</b><button class="done" data-act="saveDw">Save</button></div>
+    ${isBoss()?`<div class="muted" style="margin-bottom:10px">${esc(staffName(e.staff_id))}</div>`:""}
+    <div class="card">
+      <div class="field"><label>Day</label><select id="dDay">${DAYS.map((d,i)=>{ const ds = iso(addDays(S.week,i)); return `<option value="${ds}" ${e.date===ds?"selected":""}>${d} ${fmtShort(addDays(S.week,i))}</option>`; }).join("")}</select></div>
+      <div class="field"><label>Job / site</label><input id="dJob" list="dwjobs" placeholder="Which job" value="${esc(e.job)}"><datalist id="dwjobs">${DB.jobs.map(j=>`<option value="${esc(j)}">`).join("")}</datalist></div>
+      <div class="field"><label>Hours</label><input id="dHours" type="number" inputmode="decimal" min="0.25" max="24" step="0.25" value="${+e.hours||1}"></div>
+      <div class="quick">${[1,2,4,SET().day].map(x=>`<button data-dwh="${x}">${hrs(x)}h</button>`).join("")}</div>
+    </div>
+    <div class="section-h"><span>What was done</span></div>
+    <div class="card"><div class="field"><textarea id="dDesc" style="min-height:110px" placeholder="Describe the extra work in detail — e.g. Client asked for 2 extra shelves in utility room. Cut, fitted and finished. Used 2.4m oak-faced MDF.">${esc(e.notes)}</textarea></div></div>
+    <div class="card mt"><div class="field"><label>Instructed by</label><input id="dRef" placeholder="Name, variation or ref no. (optional)" value="${esc(e.ref||"")}"></div></div>
+    <div class="muted mt" style="text-align:left">Day works hours are paid like normal hours and count towards overtime. Don't book the same time as normal hours as well.</div>
+    ${e0?`<div class="mt"><button class="btn red" data-act="delEntry">Delete day works</button></div>`:""}`);
+}
+
+function exportView(){ return weekNav() + exportBlock(); }
+function exportBlock(){
+  const scope = isBoss() ? `<div class="card" style="margin-bottom:10px"><div class="field"><label>Staff</label><select id="scope"><option value="all" ${S.exportScope==="all"?"selected":""}>All staff</option>${weekStaff().map(u=>`<option value="${esc(u.id)}" ${S.exportScope===u.id?"selected":""}>${esc(u.name)}</option>`).join("")}</select></div></div>` : "";
   const rows = exportRows(), tot = rows.reduce((s,r)=>s+r.hours,0);
-  return `${weekNav()}${scope}
-    <div class="section-h"><span>${rows.length} entr${rows.length===1?"y":"ies"} · ${hrs(tot)} h</span></div>
+  return `${scope}
+    <div class="muted" style="text-align:left;margin:0 4px 8px">${rows.length} entr${rows.length===1?"y":"ies"} · ${hrs(tot)} h</div>
     <div class="export-grid">
       <button class="xbtn" data-x="xlsx"><span class="xicon" style="background:#1d6f42">X</span>Excel</button>
       <button class="xbtn" data-x="doc"><span class="xicon" style="background:#2b579a">W</span>Word</button>
       <button class="xbtn" data-x="mail"><span class="xicon" style="background:var(--blue)">@</span>Email</button>
     </div>
-    <div class="muted mt">Exports show basic, overtime, college, holiday and sick hours for each person. Email attaches the Excel file through your phone's share sheet.</div>
-    ${isBoss()?`<div class="muted mt">For hours per job, use the Jobs tab.</div>`:""}`;
+    <div class="muted mt">Shows basic, overtime, day works, college, holiday and sick hours for each person. Email attaches the Excel file through your phone's share sheet.${isBoss()?" For hours per job, use the Jobs tab.":""}</div>`;
 }
 function installTip(){
   if(window.matchMedia("(display-mode: standalone)").matches || navigator.standalone) return "";
@@ -663,7 +1029,7 @@ function entrySheet(e0, date, sid){
   const jobs = [...new Set([...DB.jobs, ...DB.entries.map(x=>x.job).filter(Boolean)])];
   openSheet(`<div class="sheet-h"><button data-act="close">Cancel</button><b>${e0?"Edit day":"Add hours"}</b><button class="done" data-act="saveEntry">Save</button></div>
     <div class="muted" style="margin-bottom:10px">${isBoss()?esc(staffName(e.staff_id))+" · ":""}${fmtLong(parse(e.date))}</div>
-    <div class="seg kinds">${Object.entries(KINDS).map(([k,l])=>`<button data-kind="${k}" class="${S.kind===k?"on":""}">${l}</button>`).join("")}</div>
+    <div class="seg kinds">${DAY_KINDS.map(k=>`<button data-kind="${k}" class="${S.kind===k?"on":""}">${KINDS[k]}</button>`).join("")}</div>
     <div class="card ${S.kind==="work"?"":"hidden"}" id="workFields">
       <div class="field"><label>Job / site</label><input id="fJob" list="jobs" placeholder="e.g. 12 Main St – kitchen" value="${esc(e.job)}"><datalist id="jobs">${jobs.map(j=>`<option value="${esc(j)}">`).join("")}</datalist></div>
       <div class="field"><label>Start</label><input id="fStart" type="time" value="${t5(e.start_time)||"08:00"}"></div>
@@ -687,6 +1053,7 @@ function empSheet(sid){
   openSheet(`<div class="sheet-h"><button data-act="close">Close</button><b>${esc(staffName(sid))}</b><span style="min-width:60px"></span></div>
     ${hero(c)}${chips(c)}
     ${weekDays(sid, true)}
+    ${dayworksSection(sid, true)}
     <div class="muted" style="margin:6px 0 0">Holiday left this year: <b style="color:var(--text)">${hrs(h.left)} of ${hrs(h.allow)} days</b></div>
     <div class="mt stack">
       ${st!=="approved"?`<button class="btn green" data-act="approve">Approve week</button>`:""}
@@ -712,16 +1079,16 @@ function staffSheet(id){
 const exportIds = () => !isBoss() ? [S.me] : (S.exportScope==="all" ? weekStaff().map(u=>u.id) : [S.exportScope]);
 function exportRows(){
   const rows = [];
-  exportIds().forEach(id=> weekEntries(id).forEach(e=>{ const k = kindOf(e); rows.push({name:staffName(id), date:e.date, day:DAYS[(parse(e.date).getDay()+6)%7], type:KINDS[k], job:e.job||"", start:k==="work"?t5(e.start_time):"", end:k==="work"?t5(e.finish_time):"", brk:k==="work"?(+e.break_mins||0):"", hours:r2(entryHours(e)), notes:e.notes||""}); }));
+  exportIds().forEach(id=> weekEntries(id).forEach(e=>{ const k = kindOf(e); rows.push({name:staffName(id), date:e.date, day:DAYS[(parse(e.date).getDay()+6)%7], type:KINDS[k], job:e.job||"", start:k==="work"?t5(e.start_time):"", end:k==="work"?t5(e.finish_time):"", brk:k==="work"?(+e.break_mins||0):"", hours:r2(entryHours(e)), notes:e.notes||"", ref:e.ref||""}); }));
   return rows;
 }
 function summaryRows(){
-  return exportIds().map(id=>{ const c = calc(id); return {name:staffName(id), days:c.days, basic:r2(c.basic), ot15:r2(c.ot15), ot2:r2(c.ot2), college:r2(c.college), holiday:r2(c.holiday), sick:r2(c.sick), paid:r2(c.paid), status:status(id)}; }).filter(s=>s.days);
+  return exportIds().map(id=>{ const c = calc(id); return {name:staffName(id), days:c.days, basic:r2(c.basic), ot15:r2(c.ot15), ot2:r2(c.ot2), dw:r2(c.dayworks), college:r2(c.college), holiday:r2(c.holiday), sick:r2(c.sick), paid:r2(c.paid), status:status(id)}; }).filter(s=>s.days);
 }
-const SUM_HEAD = ["Employee","Days","Basic","OT ×1.5","OT ×2","College","Holiday","Sick","Total paid","Status"];
-const sumArr = s => [s.name, s.days, s.basic, s.ot15, s.ot2, s.college, s.holiday, s.sick, s.paid, s.status[0].toUpperCase()+s.status.slice(1)];
-const DET_HEAD = ["Employee","Day","Date","Type","Job / site","Start","Finish","Break (min)","Hours","Notes"];
-const detArr = r => [r.name, r.day, ukDate(r.date), r.type, r.job, r.start, r.end, r.brk, r.hours, r.notes];
+const SUM_HEAD = ["Employee","Days","Basic","OT ×1.5","OT ×2","of which day works","College","Holiday","Sick","Total paid","Status"];
+const sumArr = s => [s.name, s.days, s.basic, s.ot15, s.ot2, s.dw, s.college, s.holiday, s.sick, s.paid, s.status[0].toUpperCase()+s.status.slice(1)];
+const DET_HEAD = ["Employee","Day","Date","Type","Job / site","Start","Finish","Break (min)","Hours","Notes / description","Ref / instructed by"];
+const detArr = r => [r.name, r.day, ukDate(r.date), r.type, r.job, r.start, r.end, r.brk, r.hours, r.notes, r.ref];
 function fileBase(prefix){
   const who = !isBoss() ? staffName(S.me) : S.exportScope==="all" ? "All staff" : staffName(S.exportScope);
   return `GS Joinery ${prefix||"Timesheet"} ${who} wc ${iso(S.week)}`.replace(/[^A-Za-z0-9 ._-]/g,"");
@@ -754,8 +1121,8 @@ function makeXlsx(sheets){
   const xml = sh => {
     const all = [[sh.title], [], sh.head, ...sh.rows, ...(sh.total ? [[], sh.total] : [])];
     const last = all.length - 1;
-    const dec = sh.dec || [];
-    const st = (ri, v, ci) => ri===0 ? 1 : ri===2 ? 2 : (sh.total && ri===last) ? (typeof v==="number" ? (dec.includes(ci) ? 5 : 3) : 3) : (typeof v==="number" && dec.includes(ci) ? 4 : 0);
+    const dec = sh.dec || [], wrap = sh.wrap || [];
+    const st = (ri, v, ci) => ri===0 ? 1 : ri===2 ? 2 : (sh.total && ri===last) ? (typeof v==="number" ? (dec.includes(ci) ? 5 : 3) : 3) : (typeof v==="number" && dec.includes(ci) ? 4 : wrap.includes(ci) ? 6 : 0);
     const body = all.map((r,ri)=>`<row r="${ri+1}">${r.map((v,ci)=>{
       if(v===""||v==null) return "";
       const ref = colName(ci)+(ri+1), s = st(ri, v, ci);
@@ -764,7 +1131,7 @@ function makeXlsx(sheets){
     return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView workbookViewId="0"><pane ySplit="3" topLeftCell="A4" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${sh.widths.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join("")}</cols><sheetData>${body}</sheetData><pageMargins left="0.5" right="0.5" top="0.6" bottom="0.6" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>`;
   };
   const NS = "http://schemas.openxmlformats.org", n = sheets.length;
-  const styles = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="${NS}/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="0.00;-0.00;&quot;–&quot;"/></numFmts><fonts count="4"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="14"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF1E5BC6"/></patternFill></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="6"><xf/><xf fontId="1" applyFont="1"/><xf fontId="2" fillId="2" applyFont="1" applyFill="1"/><xf fontId="3" applyFont="1"/><xf numFmtId="164" applyNumberFormat="1"/><xf fontId="3" numFmtId="164" applyFont="1" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+  const styles = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="${NS}/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="0.00;-0.00;&quot;–&quot;"/></numFmts><fonts count="4"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="14"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF1E5BC6"/></patternFill></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="7"><xf applyAlignment="1"><alignment vertical="top"/></xf><xf fontId="1" applyFont="1"/><xf fontId="2" fillId="2" applyFont="1" applyFill="1"/><xf fontId="3" applyFont="1"/><xf numFmtId="164" applyNumberFormat="1" applyAlignment="1"><alignment vertical="top"/></xf><xf fontId="3" numFmtId="164" applyFont="1" applyNumberFormat="1"/><xf applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
   const idx = [...Array(n).keys()];
   return zip([
     ["[Content_Types].xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="${NS}/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>${idx.map(i=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("")}<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>`],
@@ -775,26 +1142,35 @@ function makeXlsx(sheets){
     ...idx.map(i=>[`xl/worksheets/sheet${i+1}.xml`, xml(sheets[i])])
   ]);
 }
-const sumTotal = sums => { const t = k => r2(sums.reduce((a,s)=>a+s[k],0)); return ["Total","",t("basic"),t("ot15"),t("ot2"),t("college"),t("holiday"),t("sick"),t("paid"),""]; };
+const sumTotal = sums => { const t = k => r2(sums.reduce((a,s)=>a+s[k],0)); return ["Total","",t("basic"),t("ot15"),t("ot2"),t("dw"),t("college"),t("holiday"),t("sick"),t("paid"),""]; };
 function buildXlsx(rows){
   const title = `${COMPANY} – Timesheet w/c ${ukDate(iso(S.week))}`, sums = summaryRows();
   const blob = makeXlsx([
-    {name:"Summary", title, head:SUM_HEAD, rows:sums.map(sumArr), total:sumTotal(sums), widths:[32,7,9,10,9,10,10,8,12,12], dec:[2,3,4,5,6,7,8]},
-    {name:"Detail", title, head:DET_HEAD, rows:rows.map(detArr), total:null, widths:[30,12,12,10,36,9,9,12,9,36], dec:[8]}
+    {name:"Summary", title, head:SUM_HEAD, rows:sums.map(sumArr), total:sumTotal(sums), widths:[32,7,9,10,9,12,10,10,8,12,12], dec:[2,3,4,5,6,7,8,9]},
+    {name:"Detail", title, head:DET_HEAD, rows:rows.map(detArr), total:null, widths:[30,12,12,11,36,9,9,12,9,44,22], dec:[8], wrap:[9,10]}
   ]);
   return {blob:new Blob([blob],{type:XLSX_TYPE}), name:fileBase()+".xlsx"};
 }
 function buildJobXlsx(){
-  const g = groupJobs(S.jobRows), [a,b] = jobRange(), label = PERIODS.find(p=>p[0]===S.jobPeriod)[1];
-  const title = `${COMPANY} – Hours per job (${label}${S.jobPeriod==="all"?"":`, ${ukDate(iso(a))} to ${ukDate(iso(b))}`})`;
-  const det = [];
-  g.forEach(j=> Object.entries(j.people).sort((x,y)=>y[1]-x[1]).forEach(([sid,h])=> det.push([j.name, staffName(sid), r2(h)])));
+  const {reg, unlisted} = jobsAll(), all = [...reg, ...unlisted], when = ukDate(iso(new Date()));
+  const title = `${COMPANY} – Job report (all time, at ${when})`;
+  const jobsRows = all.map(j=>{ const bn = burn(j), r = j.rec; return [j.name, r ? r.client : "", r ? PRICING[bn.pricing] : "Not in register", r ? (r.status==="complete"?"Complete":"Active") : "", bn.budget || "", r2(j.base), r2(j.dw), bn.budget ? r2(bn.pct*100) : "", bn.budget ? r2(bn.left) : "", Object.keys(j.people).length, j.first ? ukDate(j.first) : "", j.last ? ukDate(j.last) : ""]; });
+  const per = []; all.forEach(j=>Object.entries(j.people).forEach(([sid,v])=>per.push([j.name, staffName(sid), r2(v.base), r2(v.dw), r2(v.base+v.dw)])));
+  const dws = []; all.forEach(j=>j.items.filter(e=>kindOf(e)==="dayworks").sort((x,y)=>x.date.localeCompare(y.date)).forEach(e=>dws.push([j.name, j.rec ? j.rec.client : "", ukDate(e.date), staffName(e.staff_id), r2(entryHours(e)), e.notes||"", e.ref||""])));
   const blob = makeXlsx([
-    {name:"Jobs", title, head:["Job / site","Hours","People","Days on site","First day","Last day"], rows:g.map(j=>[j.name, r2(j.hours), Object.keys(j.people).length, new Set(j.items.map(e=>e.date)).size, ukDate(j.first), ukDate(j.last)]), total:["Total", r2(g.reduce((s,j)=>s+j.hours,0)), "", "", "", ""], widths:[36,10,9,13,12,12], dec:[1]},
-    {name:"By person", title, head:["Job / site","Employee","Hours"], rows:det, total:null, widths:[36,24,10], dec:[2]},
-    {name:"Every entry", title, head:["Job / site","Employee","Date","Start","Finish","Break (min)","Hours","Notes"], rows:g.flatMap(j=>j.items.map(e=>[j.name, staffName(e.staff_id), ukDate(e.date), t5(e.start_time), t5(e.finish_time), +e.break_mins||0, r2(entryHours(e)), e.notes||""])), total:null, widths:[36,22,12,9,9,12,9,30], dec:[6]}
+    {name:"Jobs", title, head:["Job / site","Client","Pricing","Status","Budget (h)","Normal (h)","Day works (h)","Budget used %","Budget left (h)","People","First day","Last day"], rows:jobsRows, total:["Total","","","","",r2(all.reduce((s,j)=>s+j.base,0)),r2(all.reduce((s,j)=>s+j.dw,0)),"","","","",""], widths:[34,22,14,10,11,11,13,14,14,8,12,12], dec:[4,5,6,7,8]},
+    {name:"Day works", title:`${COMPANY} – Day works log (all jobs, at ${when})`, head:["Job / site","Client","Date","Employee","Hours","Description","Ref / instructed by"], rows:dws, total:["Total","","","",r2(dws.reduce((s,r)=>s+r[4],0)),"",""], widths:[30,20,12,22,9,60,24], dec:[4], wrap:[5,6]},
+    {name:"By person", title, head:["Job / site","Employee","Normal (h)","Day works (h)","Total (h)"], rows:per, total:null, widths:[34,24,12,13,11], dec:[2,3,4]},
+    {name:"Every entry", title, head:["Job / site","Employee","Date","Type","Start","Finish","Break (min)","Hours","Notes / description","Ref"], rows:all.flatMap(j=>j.items.slice().sort((x,y)=>x.date.localeCompare(y.date)).map(e=>[j.name, staffName(e.staff_id), ukDate(e.date), KINDS[kindOf(e)], t5(e.start_time), t5(e.finish_time), kindOf(e)==="work"?(+e.break_mins||0):"", r2(entryHours(e)), e.notes||"", e.ref||""])), total:null, widths:[34,22,12,11,8,8,11,8,44,18], dec:[7], wrap:[8]}
   ]);
-  return {blob:new Blob([blob],{type:XLSX_TYPE}), name:`GS Joinery Hours per job ${label} ${iso(new Date())}.xlsx`.replace(/[^A-Za-z0-9 ._-]/g,"")};
+  return {blob:new Blob([blob],{type:XLSX_TYPE}), name:`GS Joinery Job report ${iso(new Date())}.xlsx`};
+}
+/* Day works for one job, ready to send with an invoice */
+function buildDwXlsx(key){
+  const {reg, unlisted} = jobsAll(), j = [...reg, ...unlisted].find(x=>x.key===key);
+  const rows = j.items.filter(e=>kindOf(e)==="dayworks").sort((x,y)=>x.date.localeCompare(y.date)).map(e=>[ukDate(e.date), staffName(e.staff_id), r2(entryHours(e)), e.notes||"", e.ref||""]);
+  const blob = makeXlsx([{name:"Day works", title:`${COMPANY} – Day works: ${j.name}${j.rec&&j.rec.client?" ("+j.rec.client+")":""}`, head:["Date","Employee","Hours","Description of work","Ref / instructed by"], rows, total:["Total","",r2(rows.reduce((s,r)=>s+r[2],0)),"",""], widths:[12,24,9,70,26], dec:[2], wrap:[3,4]}]);
+  return {blob:new Blob([blob],{type:XLSX_TYPE}), name:`GS Joinery Day works ${j.name} ${iso(new Date())}.xlsx`.replace(/[^A-Za-z0-9 ._-]/g,"")};
 }
 /* Real Word .docx (opens in Word, Pages, Google Docs) */
 let LOGO_BYTES = null;
@@ -827,9 +1203,9 @@ function buildDoc(rows){
       <w:tc><w:tcPr><w:tcW w:w="1100" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr><w:p>${logo}</w:p></w:tc>
       <w:tc><w:tcPr><w:tcW w:w="14038" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr>${para(run(COMPANY,{b:1,sz:36}))}${para(run(`Weekly timesheet · week commencing ${fmtLong(S.week)} ${S.week.getFullYear()}`,{sz:22,color:"555555"}))}</w:tc></w:tr></w:tbl>
     ${para(run("Summary (hours)",{b:1,sz:26,color:"1E5BC6"}),{before:240,after:100})}
-    ${table(SUM_HEAD, sumBody, [26,7,9,10,9,10,10,8,11,12], [1,2,3,4,5,6,7,8], tot.map((v,i)=>fmt(v,i,false)))}
+    ${table(SUM_HEAD, sumBody, [24,7,9,10,9,11,10,10,8,11,11], [1,2,3,4,5,6,7,8,9], tot.map((v,i)=>fmt(v,i,false)))}
     ${para(run("Detail",{b:1,sz:26,color:"1E5BC6"}),{before:240,after:100})}
-    ${table(DET_HEAD, detBody, [20,12,12,10,30,8,8,9,8,26], [5,6,7,8], null)}
+    ${table(DET_HEAD, detBody, [17,11,11,9,24,7,7,8,7,28,15], [5,6,7,8], null)}
     ${para(run("Signed (employee): ______________________________          Approved for G&S Joinery: ______________________________",{sz:20}),{before:600})}
     <w:sectPr><w:pgSz w:w="16838" w:h="11906" w:orient="landscape"/><w:pgMar w:top="850" w:right="850" w:bottom="850" w:left="850" w:header="400" w:footer="400" w:gutter="0"/></w:sectPr>`;
   const doc = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ${W} xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"><w:body>${body}</w:body></w:document>`;
@@ -908,7 +1284,7 @@ async function copyLastWeek(btn){
   let src = [];
   const a = iso(addDays(S.week,-7)), b = iso(addDays(S.week,-1));
   const ok = await act(async()=>{
-    src = ((await Store.range(a, b)) || []).filter(e=>e.staff_id===S.me && kindOf(e)!=="holiday" && kindOf(e)!=="sick");
+    src = ((await Store.range(a, b)) || []).filter(e=>e.staff_id===S.me && ["work","college"].includes(kindOf(e)));
     if(!src.length) return;
     await Store.bulk(src.map(e=>({...e, date:iso(addDays(parse(e.date),7))})));
   });
@@ -951,20 +1327,29 @@ document.addEventListener("submit", async ev=>{
   }
 });
 document.addEventListener("click", async ev=>{
+  const tip = ev.target.closest("[data-tip]");
+  if(tip){ toast(tip.dataset.tip); return; }
   const t = ev.target.closest("button");
   if(!t) return;
   const d = t.dataset;
   if(d.lr){ S.loginRole = d.lr; render(); setTimeout(()=>{ const p = $("#pw"); p && p.focus(); },50); return; }
   if(d.me){ S.me = d.me; ls.set("me", d.me); S.tab = "week"; render(); return; }
-  if(d.tab){ S.tab = d.tab; if(d.tab==="jobs") S.jobRows = null; render(); window.scrollTo(0,0); return; }
+  if(d.tab){ $("#toast").classList.remove("show"); if($("#sheet").classList.contains("show")) closeSheet(); S.tab = d.tab; if(d.tab==="jobs") S.jobRows = null; if(d.tab==="ins") S.insRows = null; render(); window.scrollTo(0,0); return; }
+  if(d.jshow){ S.jobShow = d.jshow; render(); return; }
+  if(d.insp){ S.insPeriod = d.insp; S.insRows = null; loadInsights(); return; }
+  if(d.recf){ S.recFilter = d.recf; render(); return; }
+  if(d.jobopen){ jobSheet(d.jobopen); return; }
+  if(d.dwadd){ dwSheet(null, d.dwadd); return; }
+  if(d.dwh){ $("#dHours").value = d.dwh; return; }
+  if(d.tpl){ $("#rTitle").value = d.tpl; $("#rCat").value = d.cat; document.querySelectorAll("[data-tpl]").forEach(b=>b.classList.toggle("on", b===t)); return; }
+  if(d.rec){ recSheet(d.rec); return; }
   if(d.kind){ S.kind = d.kind; document.querySelectorAll("[data-kind]").forEach(b=>b.classList.toggle("on", b.dataset.kind===d.kind)); $("#workFields").classList.toggle("hidden", d.kind!=="work"); $("#leaveFields").classList.toggle("hidden", d.kind==="work"); updCalc(); return; }
   if(d.hrs){ $("#fHours").value = d.hrs; updCalc(); return; }
   if(d.add){ entrySheet(null, d.add, d.sid); return; }
   if(d.same){ sameAs(t); return; }
-  if(d.edit){ const e = DB.entries.find(x=>x.id===d.edit); if(e) entrySheet(e); return; }
+  if(d.edit){ const e = DB.entries.find(x=>x.id===d.edit); if(e) (kindOf(e)==="dayworks" ? dwSheet(e) : entrySheet(e)); return; }
   if(d.emp){ empSheet(d.emp); return; }
   if(d.staff){ staffSheet(d.staff); return; }
-  if(d.period){ S.jobPeriod = d.period; S.jobRows = null; loadJobs(); return; }
   if(d.job){ jobSheet(d.job); return; }
   if(d.x){
     const rows = exportRows();
@@ -982,6 +1367,42 @@ document.addEventListener("click", async ev=>{
     case "copyLast": copyLastWeek(t); break;
     case "diag": t.disabled = true; t.textContent = "Checking…"; await diagnose(); t.disabled = false; t.textContent = "Check connection"; break;
     case "jobExport": saveFile(buildJobXlsx()); break;
+    case "dwExport": saveFile(buildDwXlsx(S.jobOpen)); break;
+    case "newJob": jobEditSheet(null); break;
+    case "editJob": jobEditSheet(S.jobOpen); break;
+    case "saveJob": {
+      const name = $("#jName").value.trim().replace(/\s+/g," "), budget = $("#jBudget").value.trim();
+      if(!name){ toast("Enter the job name"); return; }
+      if(budget && !(+budget >= 0)){ toast("Budget must be a number of hours"); return; }
+      const j = {id:S.jobEditing.id, oldName:S.jobEditing.oldName || S.jobEditing.typed, name, client:$("#jClient").value.trim(), status:$("#jStatus").value, pricing:$("#jPricing").value, budget_hours: budget ? +budget : null, notes:$("#jNotes").value.trim()};
+      t.disabled = true;
+      if(await act(()=>Store.saveJob(j), "Job saved")){ closeSheet(); await refresh(true); await ensureJobRows(true); render(); } else t.disabled = false;
+      break; }
+    case "delJob":
+      if(!confirmTap(t)) return;
+      if(await act(()=>Store.deleteJob(S.jobEditing.id), "Job removed from register")){ closeSheet(); await refresh(true); render(); }
+      break;
+    case "newRec": recSheet(null); break;
+    case "saveRec": {
+      const title = $("#rTitle").value.trim(), issued = $("#rIssued").value, expires = $("#rExp").value;
+      if(!title){ toast("Say what the record is, e.g. CSCS card"); return; }
+      if(issued && expires && expires < issued){ toast("Expiry is before the issue date"); return; }
+      t.disabled = true;
+      if(await act(()=>Store.saveRecord({id:S.recEditing, title, staff_id:$("#rWho").value||null, category:$("#rCat").value, issued, expires, notes:$("#rNotes").value.trim()}), "Record saved")){ closeSheet(); refresh(true); } else t.disabled = false;
+      break; }
+    case "delRec":
+      if(!confirmTap(t)) return;
+      if(await act(()=>Store.deleteRecord(S.recEditing), "Record deleted")){ closeSheet(); refresh(true); }
+      break;
+    case "saveDw": {
+      const job = $("#dJob").value.trim(), h = +$("#dHours").value, desc = $("#dDesc").value.trim();
+      if(!job){ toast("Pick the job the day works were on"); return; }
+      if(!(h > 0 && h <= 24)){ toast("Enter the hours (e.g. 2)"); return; }
+      if(desc.length < 5){ toast("Add a description of the work"); return; }
+      const rec = {id:S.editing.id, staff_id:S.editing.staff_id, date:$("#dDay").value, kind:"dayworks", job, hours:h, notes:desc, ref:$("#dRef").value.trim()};
+      t.disabled = true;
+      if(await act(()=>Store.saveEntry(rec), "Day works saved")){ closeSheet(); afterEdit(); } else t.disabled = false;
+      break; }
     case "submit":
       t.disabled = true;
       if(await act(()=>Store.setStatus(S.me, S.week, "submitted"), "Week submitted ✓")) await refresh(true); else t.disabled = false;
