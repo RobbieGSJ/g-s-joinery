@@ -255,9 +255,11 @@ const R = {
   _ref: null,
   save(s){ this.sess = s; ls.set("auth", s); },
   async auth(grant, body){
-    const r = await fetch(`${this.base}/auth/v1/token?grant_type=${grant}`, {method:"POST", headers:{apikey:CFG.SUPABASE_KEY, "Content-Type":"application/json"}, body:JSON.stringify(body)});
+    let r;
+    try{ r = await fetch(`${this.base}/auth/v1/token?grant_type=${grant}`, {method:"POST", headers:{apikey:CFG.SUPABASE_KEY, "Content-Type":"application/json"}, body:JSON.stringify(body)}); }
+    catch(x){ throw Object.assign(new Error("network"), {net:true}); }
     const j = await r.json().catch(()=>({}));
-    if(!r.ok){ const e = new Error(j.error_description || j.msg || j.message || "Sign-in failed"); e.status = r.status; throw e; }
+    if(!r.ok){ const e = new Error(j.error_description || j.msg || j.message || j.error || "Sign-in failed"); e.status = r.status; e.code = j.error_code || j.error || ""; throw e; }
     this.save({access:j.access_token, refresh:j.refresh_token, exp:Date.now() + ((j.expires_in||3600) - 60)*1000, email:String((j.user&&j.user.email)||"").toLowerCase()});
   },
   async token(force){
@@ -270,11 +272,11 @@ const R = {
   },
   async q(path, opt={}, retry=true){
     const tok = await this.token();
-    const r = await fetch(`${this.base}/rest/v1/${path}`, {method:opt.method||"GET",
+    let r; try{ r = await fetch(`${this.base}/rest/v1/${path}`, {method:opt.method||"GET",
       headers:{apikey:CFG.SUPABASE_KEY, Authorization:"Bearer "+tok, "Content-Type":"application/json", Prefer:opt.prefer||"return=representation"},
-      body:opt.body ? JSON.stringify(opt.body) : undefined});
+      body:opt.body ? JSON.stringify(opt.body) : undefined}); }catch(x){ throw Object.assign(new Error("network"), {net:true}); }
     if(r.status===401 && retry){ await this.token(true); return this.q(path, opt, false); }
-    if(!r.ok){ const j = await r.json().catch(()=>({})); throw new Error(j.message || ("Server error "+r.status)); }
+    if(!r.ok){ const j = await r.json().catch(()=>({})); throw Object.assign(new Error(j.message || ("Server error "+r.status)), {status:r.status, db:true}); }
     const txt = await r.text(); const data = txt ? JSON.parse(txt) : null;
     if((opt.method==="PATCH"||opt.method==="DELETE") && Array.isArray(data) && !data.length) throw new Error("Not allowed — this week may be locked");
     return data;
@@ -322,6 +324,26 @@ const Local = {
   async everything(){ return this.d(); }
 };
 const Store = LIVE ? Remote : Local;
+function configProblem(){
+  if(!LIVE) return "";
+  const u = String(CFG.SUPABASE_URL).trim(), k = String(CFG.SUPABASE_KEY).trim();
+  if(!/^https:\/\/[a-z0-9-]+\.supabase\.(co|in)\/?$/i.test(u)) return `The SUPABASE_URL in config.js looks wrong: “${u}”. It should look like https://abcdefghijkl.supabase.co (no extra words after .co, and not the supabase.com/dashboard address).`;
+  if(/^sb_secret_/.test(k)) return "config.js has the SECRET key. Use the publishable key (starts sb_publishable_) or the anon public key instead.";
+  if(/\s/.test(k) || k.length < 20) return "The SUPABASE_KEY in config.js looks incomplete — copy it again from Supabase → Project Settings → API Keys.";
+  return "";
+}
+function explain(e){
+  if(e.net) return configProblem() || `Can't reach the database at ${CFG.SUPABASE_URL}. If you have signal, check SUPABASE_URL in config.js and that the Supabase project isn't paused.`;
+  const m = String(e.message||""), code = String(e.code||"");
+  if(/does not exist|schema cache|could not find the table/i.test(m)) return "The database tables aren't there yet. Run setup.sql in Supabase → SQL Editor, then try again. (" + m + ")";
+  if(/permission denied/i.test(m)) return "The database refused access. Run setup.sql again in the SQL Editor, and check Integrations → Data API is switched on. (" + m + ")";
+  if(/invalid.*credentials/i.test(m) || code==="invalid_credentials") return "That password isn't right";
+  if(/not confirmed/i.test(m) || code==="email_not_confirmed") return "This login isn't confirmed yet. In Supabase → Authentication → Users, open the user and confirm them (or recreate with “Auto Confirm User” ticked).";
+  if(/api key/i.test(m) || e.status===401) return "Supabase rejected the key in config.js. Copy the publishable (or anon public) key again from Project Settings → API Keys.";
+  if(e.status===404) return configProblem() || "Supabase answered “not found”. Check SUPABASE_URL in config.js ends in .supabase.co with nothing after it.";
+  if(e.status===400 && !e.db) return "Sign-in failed: " + m;
+  return (e.status ? `Server error ${e.status}: ` : "") + m;
+}
 
 /* ---------- state ---------- */
 const S = { role:Store.role(), me:ls.get("me"), tab:null, week:mondayOf(new Date()), loading:false, loginRole:"staff", exportScope:"all",
@@ -384,15 +406,17 @@ async function refresh(quiet){
   }catch(e){
     if(my !== S.req) return;
     if(e.out){ S.role = null; toast("Please sign in again"); }
-    else toast("Can't reach the server — check your signal");
+    else { S.loadErr = explain(e); toast(e.net ? "Can't reach the server — check your signal" : "Problem loading data — see message"); }
+    S.loading = false; render(); return;
   }
+  S.loadErr = "";
   S.loading = false;
   if(S.role==="staff" && S.me && !activeStaff().some(s=>s.id===S.me)) { S.me = null; ls.set("me", null); }
   render();
 }
 async function act(fn, ok){
   try{ await fn(); if(ok) toast(ok); return true; }
-  catch(e){ if(e.out){ S.role = null; render(); toast("Please sign in again"); } else toast(e.message && !/fetch/i.test(e.message) ? e.message : "Couldn't save — check your signal"); return false; }
+  catch(e){ if(e.out){ S.role = null; render(); toast("Please sign in again"); } else toast(e.net ? "Couldn't save — check your signal" : explain(e)); return false; }
 }
 
 /* ---------- views ---------- */
@@ -403,7 +427,7 @@ const IC = {
   jobs:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>`,
   staff:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.6.9 2.6 2.6 3 5.2"/></svg>`
 };
-const demoBar = () => LIVE ? "" : `<div class="demo">Demo mode — data stays on this device until the database is connected</div>`;
+const demoBar = () => (LIVE ? "" : `<div class="demo">Demo mode — data stays on this device until the database is connected</div>`) + (S.role && S.loadErr ? `<div class="demo" style="background:#ff453a;color:#fff">${esc(S.loadErr)} <button class="link" data-act="reload" style="color:#fff;text-decoration:underline;margin-left:6px">Try again</button></div>` : "");
 
 function render(){
   const app = $("#app");
@@ -434,7 +458,7 @@ function loginView(){
       <input type="text" name="username" autocomplete="username" value="${S.loginRole==="boss"?"G&amp;S Boss":"G&amp;S Staff"}" class="hidden" readonly>
       <input class="pwin" id="pw" type="password" autocomplete="current-password" placeholder="${S.loginRole==="boss"?"Boss password":"Staff password"}" required>
       <button class="btn" type="submit" id="loginBtn">Sign in</button>
-      <div class="err" id="loginErr"></div>
+      <div class="err" id="loginErr">${esc(configProblem())}</div>
     </form>
     ${LIVE ? `<div class="foot">You only need to sign in once on each phone.</div>` : `<div class="foot">Demo passwords — Staff: joiner · Boss: boss</div>`}
   </div>`;
@@ -895,7 +919,7 @@ document.addEventListener("submit", async ev=>{
     await refresh();
   }catch(e){
     btn.disabled = false; btn.textContent = "Sign in";
-    err.textContent = e.status && e.status < 500 ? "That password isn't right" : "Can't reach the server — check your signal";
+    err.textContent = explain(e);
     $("#pw").select();
   }
 });
